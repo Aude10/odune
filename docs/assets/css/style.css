@@ -323,3 +323,27 @@ html[lang="ar"] .product-title, html[lang="ar"] .card h3 { font-family: var(--se
 html[lang="ar"] .prose ul, html[lang="ar"] .prose ol { padding-left: 0; padding-right: 1.2em; }
 html[lang="ar"] .preorder-note { border-left: 0; border-right: 3px solid var(--terracotta); }
 html[lang="ar"] .details summary::after { margin-right: auto; }
+
+/* ---------- trek photos ---------- */
+.hero-bg, .hero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-bg { position: relative; color: var(--offwhite); background: var(--bg) center / cover no-repeat, var(--ink); }
+.photo-bg::before { content: ""; position: absolute; inset: 0; background: rgba(52, 37, 16, .55); }
+.photo-bg-indigo::before { background: rgba(29, 41, 65, .82); }
+.photo-bg > .wrap { position: relative; }
+.photo-bg .accent, .photo-bg .label { color: var(--gold); }
+.photo-bg .muted, .photo-bg p { color: var(--offwhite); }
+.photo-bg .horizon { border-color: rgba(242,238,229,.7); }
+.photo-bg .horizon::after { background: var(--gold); }
+.photo-bg strong { color: #fff; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(150px, 18vw, 240px); gap: 12px; margin-top: 40px; }
+.gallery-grid img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-grid .tall { grid-row: span 2; }
+.gallery-grid .wide { grid-column: span 2; }
+@media (max-width: 720px) { .gallery-grid { grid-template-columns: 1fr 1fr; } .gallery-grid .wide { grid-column: span 2; } }
+.gallery-grid { grid-auto-flow: dense; }
+.race-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; align-items: start; }
+.race-photos .figure img { aspect-ratio: 3/4; }
+.race-side { display: grid; gap: 12px; }
+.race-side img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
+.gallery-grid .wide3 { grid-column: span 3; }
+@media (max-width: 720px) { .gallery-grid .wide3 { grid-column: span 2; } .race-photos { grid-template-columns: 1fr 1fr; } }
