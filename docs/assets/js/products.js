@@ -13,7 +13,7 @@ window.ODUNE_SETTINGS = {
   currency: { en: "AED", fr: "AED", ar: "د.إ" },
   instagram: "odune_me",
   email: "odune.contact@gmail.com",
-  whatsapp: "" // e.g. "971501234567" (no +, no spaces). Empty = hidden
+  whatsapp: "971522192859" // no +, no spaces. Empty = hidden
 };
 
 window.ODUNE_PRODUCTS = [
