@@ -5,6 +5,7 @@
  * status:    "available" (in stock) | "preorder" | "soldout"
  * sizes:     each size has its own stock. Put stock: 0 when a size is sold out.
  * images:    files in docs/assets/img/ (portrait 4:5). Empty [] = ODUNE logo card in `tone` colour.
+ * pairs:     true = the order asks for a number of pairs (socks).
  * tone:      colour of the logo card: "sand" | "clay" | "indigo" | "terracotta"
  * Texts in { en, fr, ar } are shown in the visitor's language.
  */
@@ -21,6 +22,7 @@ window.ODUNE_PRODUCTS = [
     id: "the-first-step",
     name: "The First Step",
     type: { en: "Socks", fr: "Chaussettes", ar: "جوارب" },
+    pairs: true, // order quantity is asked as a number of pairs
     price: 40,
     status: "available",
     tone: "sand",
@@ -30,9 +32,9 @@ window.ODUNE_PRODUCTS = [
       { label: { en: "Men", fr: "Homme", ar: "رجالي" }, stock: 50 }
     ],
     delivery: {
-      en: "In stock. The first 100 orders are delivered before Christmas; the next ones before 31 December.",
-      fr: "En stock. Les 100 premières commandes sont livrées avant Noël, les suivantes avant le 31 décembre.",
-      ar: "متوفر. تُسلَّم أول ١٠٠ طلبية قبل عيد الميلاد، والطلبات التالية قبل ٣١ ديسمبر."
+      en: "In stock. Delivered between 21 and 25 December.",
+      fr: "En stock. Livraison entre le 21 et le 25 décembre.",
+      ar: "متوفر. التوصيل بين ٢١ و٢٥ ديسمبر."
     },
     description: {
       en: "Every journey into the desert starts with a first step. Our socks are made for the walk, the ride and every day in between.",
