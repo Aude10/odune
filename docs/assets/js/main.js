@@ -1,0 +1,216 @@
+/* ODUNE — header/footer, language switch (EN/FR/AR), shop grid and product page. No dependencies. */
+(function () {
+  var S = window.ODUNE_SETTINGS || {};
+  var P = window.ODUNE_PRODUCTS || [];
+  var UI = window.ODUNE_UI || {};
+  var PAGES = window.ODUNE_PAGES || {};
+  var LANGS = ["en", "fr", "ar"];
+  var page = document.body.getAttribute("data-page");
+
+  /* ---------- language ---------- */
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function detectLang() {
+    var q = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(q) > -1) { store("odune-lang", q); return q; }
+    var s = store("odune-lang");
+    if (LANGS.indexOf(s) > -1) return s;
+    var n = (navigator.language || "en").slice(0, 2);
+    return LANGS.indexOf(n) > -1 ? n : "en";
+  }
+  var lang = detectLang();
+  function t(k, n) { var v = (UI[lang] && UI[lang][k]) || UI.en[k] || k; return n == null ? v : v.replace("{n}", n); }
+  function L(v) { return v && typeof v === "object" ? (v[lang] || v.en) : v; }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function money(n) { return n == null ? t("priceSoon") : (lang === "ar" ? n + " " + L(S.currency) : L(S.currency) + " " + n); }
+  function totalStock(p) { return (p.sizes || []).reduce(function (a, s) { return a + (s.stock || 0); }, 0); }
+  function status(p) { return totalStock(p) === 0 ? "soldout" : p.status; }
+
+  function applyPageText() {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (!el.hasAttribute("data-en")) el.setAttribute("data-en", el.innerHTML);
+      var k = el.getAttribute("data-i18n");
+      var v = lang === "en" ? el.getAttribute("data-en") : (PAGES[lang] && PAGES[lang][k]);
+      if (v) el.innerHTML = v; // trusted strings from i18n.js
+    });
+  }
+
+  /* ---------- brand lockup (trademark layout) ---------- */
+  var LOCKUP =
+    '<span class="lk-ar" lang="ar">أودون</span>' +
+    '<span class="lk-en">ODUNE</span>' +
+    '<img class="lk-logo" src="assets/img/logo-dune.svg" alt="">' +
+    '<span class="lk-slogan"><span>NOT</span><span>KHALEEJI</span><span class="lk-slogan-ar" lang="ar">خليجي</span><b>HABIBI</b></span>';
+  function renderLockups() { document.querySelectorAll(".lockup").forEach(function (el) { el.innerHTML = LOCKUP; }); }
+
+  /* ---------- header ---------- */
+  var nav = [["index.html", "nav.home", "home"], ["shop.html", "nav.shop", "shop"], ["about.html", "nav.about", "about"], ["info.html", "nav.info", "info"]];
+  function renderHeader() {
+    var h = document.getElementById("site-header");
+    if (!h) return;
+    var langs = LANGS.map(function (l) {
+      return '<button type="button" data-lang="' + l + '"' + (l === lang ? ' aria-pressed="true"' : ' aria-pressed="false"') + (l === "ar" ? ' lang="ar"' : "") + ">" + (l === "ar" ? "عربي" : l.toUpperCase()) + "</button>";
+    }).join("");
+    h.innerHTML =
+      '<div class="announce">' + esc(t("announce")) + "</div>" +
+      '<header class="site-header"><div class="wrap">' +
+      '<a class="logo" href="index.html" aria-label="ODUNE"><img src="assets/img/logo-dune.svg" alt="" class="logo-mark"><span>ODUNE</span></a>' +
+      '<nav class="nav" id="nav">' +
+      nav.map(function (n) {
+        return '<a href="' + n[0] + '"' + (page === n[2] || (page === "product" && n[2] === "shop") ? ' aria-current="page"' : "") + ">" + esc(t(n[1])) + "</a>";
+      }).join("") +
+      "</nav>" +
+      '<div class="header-tools"><div class="langs" role="group" aria-label="Language">' + langs + "</div>" +
+      '<button class="menu-btn" aria-expanded="false" aria-controls="nav">' + esc(t("menu")) + "</button></div>" +
+      "</div></header>";
+    var btn = h.querySelector(".menu-btn");
+    btn.addEventListener("click", function () {
+      var open = document.getElementById("nav").classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+    });
+    h.querySelectorAll("[data-lang]").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.getAttribute("data-lang")); });
+    });
+  }
+
+  /* ---------- footer ---------- */
+  function renderFooter() {
+    var f = document.getElementById("site-footer");
+    if (!f) return;
+    var contact = [
+      '<li><a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a></li>",
+      '<li><a href="https://instagram.com/' + esc(S.instagram) + '" target="_blank" rel="noopener">Instagram @' + esc(S.instagram) + "</a></li>"
+    ];
+    if (S.whatsapp) contact.push('<li><a href="https://wa.me/' + esc(S.whatsapp) + '" target="_blank" rel="noopener">WhatsApp</a></li>');
+    f.innerHTML =
+      '<footer class="site-footer"><div class="wrap"><div class="cols">' +
+      '<div><div class="lockup lockup-light lockup-small"></div><p class="foot-about">' + esc(t("footAbout")) + "</p></div>" +
+      "<div><h4>" + esc(t("footShop")) + '</h4><ul><li><a href="shop.html">' + esc(t("footAll")) + '</a></li><li><a href="info.html#order">' + esc(t("footHow")) + '</a></li><li><a href="info.html#shipping">' + esc(t("footShip")) + '</a></li><li><a href="info.html#returns">' + esc(t("footReturns")) + "</a></li></ul></div>" +
+      "<div><h4>" + esc(t("footContact")) + "</h4><ul>" + contact.join("") +
+      '<li><a href="info.html#terms">' + esc(t("footTerms")) + '</a></li><li><a href="info.html#privacy">' + esc(t("footPrivacy")) + "</a></li></ul></div>" +
+      '</div><div class="base"><span>© ' + new Date().getFullYear() + " ODUNE · أودون™</span><span>" + esc(t("footMade")) + "</span></div></div></footer>";
+  }
+
+  /* ---------- products ---------- */
+  function media(p, i) {
+    if (p.images && p.images[i || 0]) return '<img src="assets/img/' + esc(p.images[i || 0]) + '" alt="' + esc(p.name) + '" loading="lazy">';
+    return '<div class="tone tone-' + esc(p.tone || "sand") + '"><img src="assets/img/logo-dune.svg" alt=""><span>' + esc(L(p.type)) + "</span></div>";
+  }
+  function card(p) {
+    var st = status(p);
+    return '<a class="card reveal" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
+      '<div class="card-media">' + media(p) + '<span class="badge ' + st + '">' + esc(t(st)) + "</span></div>" +
+      '<span class="card-type">' + esc(L(p.type)) + "</span>" +
+      "<h3>" + esc(p.name) + "</h3>" +
+      '<div class="meta"><span>' + esc(money(p.price)) + "</span><span>" + esc(t("pieces", totalStock(p))) + "</span></div></a>";
+  }
+  function renderGrids() {
+    document.querySelectorAll("[data-products]").forEach(function (el) {
+      var limit = parseInt(el.getAttribute("data-products"), 10) || P.length;
+      el.innerHTML = P.slice(0, limit).map(card).join("");
+    });
+  }
+
+  function renderProduct() {
+    var root = document.getElementById("product");
+    if (!root) return;
+    var id = new URLSearchParams(location.search).get("id");
+    var p = P.filter(function (x) { return x.id === id; })[0];
+    if (!p) {
+      root.innerHTML = '<div class="prose"><h1>' + esc(t("notFound")) + '</h1><p><a class="btn" href="shop.html">' + esc(t("backShop")) + "</a></p></div>";
+      return;
+    }
+    document.title = p.name + " — ODUNE";
+    var st = status(p);
+    var sizes = (p.sizes || []).map(function (s, i) {
+      var out = !s.stock;
+      return '<label' + (out ? ' class="out"' : "") + '><input type="radio" name="size" value="' + i + '"' + (out ? " disabled" : "") + (p.sizes.length === 1 && !out ? " checked" : "") + ">" +
+        "<span>" + esc(L(s.label)) + "<small>" + esc(out ? t("sizeOut") : t("sizeLeft", s.stock)) + "</small></span></label>";
+    }).join("");
+    var gallery = (p.images && p.images.length ? p.images : [null]).map(function (_, i) { return '<div class="g-item">' + media(p, i) + "</div>"; }).join("");
+    var buttons = st === "soldout" ? '<span class="btn" aria-disabled="true">' + esc(t("soldout")) + "</span>" :
+      (S.whatsapp ? '<a class="btn" href="#" data-order="wa">' + esc(t("orderWa")) + "</a>" : "") +
+      '<a class="btn' + (S.whatsapp ? " ghost" : "") + '" href="#" data-order="email">' + esc(t("orderEmail")) + "</a>" +
+      '<a class="btn ghost" href="#" data-order="insta">' + esc(t("orderInsta")) + "</a>";
+
+    root.innerHTML =
+      '<div class="gallery">' + gallery + "</div>" +
+      '<div class="product-info">' +
+      '<span class="label">' + esc(L(p.type)) + " · " + esc(t(st)) + "</span>" +
+      '<h1 class="product-title">' + esc(p.name) + "</h1>" +
+      '<div class="price">' + esc(money(p.price)) + "</div>" +
+      '<p class="edition">' + esc(t("pieces", totalStock(p))) + "</p>" +
+      '<p class="preorder-note">' + esc(L(p.delivery)) + "</p>" +
+      (sizes ? '<fieldset class="sizes"><legend class="label label-ink">' + esc(t("size")) + "</legend>" + sizes + "</fieldset>" : "") +
+      '<div class="btn-row order-btns">' + buttons + "</div>" +
+      '<div class="form-msg" id="msg" role="status"></div>' +
+      '<div class="details">' +
+      "<details open><summary>" + esc(t("pieceTitle")) + "</summary><p>" + esc(L(p.description)) + "</p></details>" +
+      "<details><summary>" + esc(t("madeTitle")) + "</summary><p>" + esc(t("madeText")) + "</p></details>" +
+      "<details><summary>" + esc(t("deliveryTitle")) + "</summary><p>" + esc(t("shipText")) + ' <a href="info.html#shipping">→</a></p></details>' +
+      "</div></div>";
+
+    var msg = document.getElementById("msg");
+    function chosen() {
+      var r = root.querySelector('input[name="size"]:checked');
+      return r ? p.sizes[+r.value] : null;
+    }
+    function orderText() {
+      var s = chosen();
+      return t("msgHello") + "\n\n" + t("msgWant") + "\n" +
+        "• " + p.name + " (" + L(p.type) + ")" + (s ? " — " + t("msgSize") + ": " + L(s.label) : "") + " — " + t("msgPrice") + ": " + money(p.price) + "\n\n" +
+        t("msgName") + "\n" + t("msgPhone") + "\n" + t("msgAddress") + "\n";
+    }
+    root.querySelectorAll("[data-order]").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (p.sizes && p.sizes.length && !chosen()) { msg.textContent = t("chooseSize"); return; }
+        msg.textContent = "";
+        var text = orderText(), how = b.getAttribute("data-order");
+        if (how === "email") {
+          location.href = "mailto:" + S.email + "?subject=" + encodeURIComponent(t("msgSubject") + " — " + p.name) + "&body=" + encodeURIComponent(text);
+        } else if (how === "wa") {
+          window.open("https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+        } else {
+          if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+          msg.textContent = t("copied");
+          window.open("https://ig.me/m/" + S.instagram, "_blank", "noopener");
+        }
+      });
+    });
+  }
+
+  /* ---------- reveal on scroll ---------- */
+  function reveal() {
+    var els = document.querySelectorAll(".reveal:not(.in)");
+    if (!("IntersectionObserver" in window)) { els.forEach(function (el) { el.classList.add("in"); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  function render() {
+    applyPageText();
+    renderHeader();
+    renderFooter();
+    renderLockups();
+    renderGrids();
+    renderProduct();
+    reveal();
+  }
+  function setLang(l) {
+    lang = l;
+    store("odune-lang", l);
+    var u = new URL(location.href);
+    u.searchParams.set("lang", l);
+    history.replaceState(null, "", u.toString());
+    render();
+  }
+  render();
+})();
