@@ -46,7 +46,8 @@
     '<span class="lk-en">ODUNE</span>' +
     '<img class="lk-logo" src="assets/img/logo-dune.svg" alt="">' +
     '<span class="lk-slogan"><span>NOT</span><span>KHALEEJI</span><span class="lk-slogan-ar" lang="ar">خليجي</span><b>HABIBI</b></span>';
-  function renderLockups() { document.querySelectorAll(".lockup").forEach(function (el) { el.innerHTML = LOCKUP; }); }
+  var LOCKUP_NAME = '<span class="lk-ar" lang="ar">أودون</span><span class="lk-en">ODUNE</span>';
+  function renderLockups() { document.querySelectorAll(".lockup").forEach(function (el) { el.innerHTML = el.classList.contains("lockup-name") ? LOCKUP_NAME : LOCKUP; }); }
 
   /* ---------- header ---------- */
   var nav = [["index.html", "nav.home", "home"], ["shop.html", "nav.shop", "shop"], ["about.html", "nav.about", "about"], ["info.html", "nav.info", "info"]];
@@ -147,6 +148,10 @@
       '<p class="edition">' + esc(t("pieces", totalStock(p))) + "</p>" +
       '<p class="preorder-note">' + esc(L(p.delivery)) + "</p>" +
       (sizes ? '<fieldset class="sizes"><legend class="label label-ink">' + esc(t("size")) + "</legend>" + sizes + "</fieldset>" : "") +
+      (st === "soldout" ? "" : '<fieldset class="qty"><legend class="label label-ink">' + esc(t(p.pairs ? "qtyPairs" : "qty")) + "</legend>" +
+        '<div class="qty-box"><button type="button" data-q="-1" aria-label="' + esc(t("qtyLess")) + '">−</button>' +
+        '<input type="number" id="qty" min="1" value="1" inputmode="numeric" aria-label="' + esc(t(p.pairs ? "qtyPairs" : "qty")) + '">' +
+        '<button type="button" data-q="1" aria-label="' + esc(t("qtyMore")) + '">+</button></div></fieldset>') +
       '<div class="btn-row order-btns">' + buttons + "</div>" +
       '<div class="form-msg" id="msg" role="status"></div>' +
       '<div class="details">' +
@@ -160,10 +165,25 @@
       var r = root.querySelector('input[name="size"]:checked');
       return r ? p.sizes[+r.value] : null;
     }
+    var qtyEl = document.getElementById("qty");
+    function maxQty() { var s = chosen(); return s ? s.stock : totalStock(p); }
+    function qty() {
+      var n = parseInt(qtyEl && qtyEl.value, 10);
+      n = isNaN(n) || n < 1 ? 1 : Math.min(n, Math.max(1, maxQty()));
+      if (qtyEl) qtyEl.value = n;
+      return n;
+    }
+    if (qtyEl) {
+      root.querySelectorAll("[data-q]").forEach(function (b) {
+        b.addEventListener("click", function () { qtyEl.value = (parseInt(qtyEl.value, 10) || 1) + +b.getAttribute("data-q"); qty(); });
+      });
+      qtyEl.addEventListener("change", qty);
+      root.querySelectorAll('input[name="size"]').forEach(function (r) { r.addEventListener("change", qty); });
+    }
     function orderText() {
       var s = chosen();
       return t("msgHello") + "\n\n" + t("msgWant") + "\n" +
-        "• " + p.name + " (" + L(p.type) + ")" + (s ? " — " + t("msgSize") + ": " + L(s.label) : "") + " — " + t("msgPrice") + ": " + money(p.price) + "\n\n" +
+        "• " + p.name + " (" + L(p.type) + ")" + (s ? " — " + t("msgSize") + ": " + L(s.label) : "") + " — " + t(p.pairs ? "msgPairs" : "msgQty") + ": " + qty() + " — " + t("msgPrice") + ": " + money(p.price) + "\n\n" +
         t("msgName") + "\n" + t("msgPhone") + "\n" + t("msgAddress") + "\n";
     }
     root.querySelectorAll("[data-order]").forEach(function (b) {
