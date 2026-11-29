@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0e8db'/%3E%3Cpath d='M6 22h20' stroke='%23342510' stroke-width='1.5'/%3E%3Cpath d='M10 22a6 6 0 0 1 12 0z' fill='%23a65a36'/%3E%3C/svg%3E">
+<link rel="icon" href="assets/img/logo-dune.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <title>Shop — ODUNE</title>
-<meta name="description" content="Shop ODUNE Edition 01: limited-edition pieces made in the UAE. Pre-order online, delivery across the GCC.">
+<meta name="description" content="Shop ODUNE Collection 01: limited-edition pieces made in the UAE.">
 </head>
 <body data-page="shop">
 <div id="site-header"></div>
 
 <section class="offwhite" style="padding-top:clamp(48px,7vw,96px)">
   <div class="wrap">
-    <span class="label">Edition 01</span>
-    <h1 style="margin-top:16px">The collection<span class="accent">Limited, local, yours.</span></h1>
-    <p class="lead" style="max-width:720px">Each piece is made in an edition of 30 to 50, never restocked. Pre-order yours today: it is made for you in the UAE and shipped across the GCC.</p>
+    <span class="label" data-i18n="coll.label">Collection 01</span>
+    <h1 style="margin-top:16px" data-i18n="shop.title">The collection<span class="accent">Limited, local, yours.</span></h1>
+    <p class="lead" style="max-width:720px" data-i18n="shop.lead">Each piece is made in a limited edition, never restocked. Choose yours and send us your order: we confirm it with you personally.</p>
     <div class="horizon"></div>
     <div class="products" data-products></div>
   </div>
@@ -26,17 +26,18 @@
 
 <section class="sand">
   <div class="wrap grid-2">
-    <div><span class="label">Good to know</span><h2 style="margin-top:16px">Questions<span class="accent">before you order?</span></h2></div>
+    <div><span class="label" data-i18n="good.label">Good to know</span><h2 style="margin-top:16px" data-i18n="good.title">Questions<span class="accent">before you order?</span></h2></div>
     <div>
-      <p><strong>Pre-orders</strong>: you pay today and receive your piece on the date shown on its page.</p>
-      <p><strong>Delivery</strong>: UAE and all GCC countries.</p>
-      <p><strong>Payment</strong>: secure card payment, Apple Pay and Google Pay.</p>
-      <a class="btn ghost" href="info.html">Shipping & FAQ</a>
+      <p data-i18n="good.1"><strong>Delivery</strong>: everywhere in the UAE. Other countries on request.</p>
+      <p data-i18n="good.2"><strong>Pre-orders</strong>: your piece is made for you; we confirm the delivery date when you order.</p>
+      <p data-i18n="good.3"><strong>Payment</strong>: we send you the payment details when we confirm your order.</p>
+      <a class="btn ghost" href="info.html" data-i18n="nav.info">Delivery &amp; FAQ</a>
     </div>
   </div>
 </section>
 
 <div id="site-footer"></div>
+<script src="assets/js/i18n.js"></script>
 <script src="assets/js/products.js"></script>
 <script src="assets/js/main.js"></script>
 </body>

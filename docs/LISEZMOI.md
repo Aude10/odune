@@ -1,7 +1,7 @@
 # Site ODUNE — mode d'emploi
 
 Site statique (HTML/CSS/JS, aucun abonnement), hébergé gratuitement sur GitHub Pages.
-Polices : Cormorant Garamond + Inter. Couleurs : sable, lin, terracotta, encre, indigo (celles des visuels Instagram).
+Polices : EB Garamond (ODUNE, titres), Noto Kufi Arabic (أودون, arabe), Helvetica (slogan), Inter (textes). Couleurs : sable, lin, terracotta, encre, indigo (celles des visuels Instagram). Langues : anglais, français, arabe.
 
 ## 1. Mettre le site en ligne (gratuit, 2 minutes)
 1. Sur GitHub, dépôt `odune-visuels` → **Settings** → **Pages**.
@@ -11,23 +11,21 @@ Polices : Cormorant Garamond + Inter. Couleurs : sable, lin, terracotta, encre, 
 
 ## 2. Modifier les produits
 Tout se trouve dans **`docs/assets/js/products.js`** (modifiable directement sur github.com avec le crayon ✏️) :
-- `name`, `price` (en AED), `sizes`, `colors`, `description`, `material`…
-- `status` : `"preorder"` (précommande), `"available"` (en stock) ou `"soldout"` (épuisé)
-- `shipDate` : date d'expédition annoncée pour les précommandes
-- `edition` / `remaining` : taille de l'édition et pièces restantes (à mettre à jour à la main)
-- `images` : noms des photos placées dans `docs/assets/img/` (format portrait 4:5 idéal)
-- `paymentLink` : le lien Stripe de la pièce (voir ci-dessous)
+- `price` : prix en AED, ou `null` tant qu'il n'est pas fixé (le site affiche « Prix bientôt disponible »)
+- `status` : `"available"` (en stock), `"preorder"` (précommande) ou `"soldout"` (épuisé)
+- `sizes` : chaque taille a son stock (`stock: 12`). Mettez `0` quand une taille est épuisée : elle est barrée automatiquement.
+- `delivery`, `description` : textes en anglais (`en`), français (`fr`) et arabe (`ar`)
+- `images` : noms des photos placées dans `docs/assets/img/` (format portrait 4:5). Tant que la liste est vide `[]`, le site affiche une carte couleur avec le logo.
+- `whatsapp` (en haut du fichier) : ajoutez votre numéro (ex. `"971501234567"`) pour afficher un bouton « Commander sur WhatsApp ».
 
-Les textes marqués en jaune sur la page *Shipping & FAQ* sont à compléter (délais, prix de livraison, retours, infos légales).
+Les textes des pages sont en anglais dans les fichiers `.html` ; le français et l'arabe sont dans `docs/assets/js/i18n.js`.
 
-## 3. Encaisser les paiements avec Stripe (aucun frais fixe, ~2,9 % + 1 AED par vente)
-1. Créer un compte sur stripe.com (pays : Émirats arabes unis — il faut une licence commerciale et un compte bancaire pro aux EAU).
-2. **Product catalog** → créer chaque pièce avec son prix en AED.
-3. **Payment Links** → créer un lien par pièce. Cocher :
-   - *Collect customers' addresses* → adresse de livraison, pays : EAU, Arabie saoudite, Qatar, Koweït, Bahreïn, Oman
-   - *Collect phone number*
-   - *Limit the number of payments* → la taille de l'édition (le lien se ferme tout seul quand c'est épuisé)
-   - *Add custom field* → liste déroulante « Size » (sécurité en plus de la taille transmise par le site)
-4. Copier le lien `https://buy.stripe.com/...` dans `paymentLink` de la pièce.
+## 3. Comment les clients commandent (sans Stripe pour l'instant)
+Sur la fiche produit, le client choisit sa taille puis :
+- **Commander par e-mail** : un e-mail pré-rempli (pièce, taille, prix, nom, téléphone, adresse) s'ouvre vers odune.contact@gmail.com
+- **Commander sur Instagram** : le message est copié et la messagerie @odune_me s'ouvre
 
-Tant que `paymentLink` est vide, le bouton devient **« Reserve my piece »** : le client vous écrit sur WhatsApp (si `whatsapp` est rempli), par e-mail (si `email` est rempli), sinon en message privé Instagram @odune_me avec la pièce et la taille déjà rédigées.
+Vous répondez avec les informations de paiement et la date de livraison, puis mettez à jour le stock dans `products.js`.
+
+## 4. Plus tard : paiement en ligne avec Stripe
+Quand le compte bancaire professionnel est ouvert : créer un compte Stripe (EAU), un *Payment Link* par pièce, et me demander de brancher les liens sur les boutons.
