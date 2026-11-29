@@ -134,9 +134,9 @@
     }).join("");
     var gallery = (p.images && p.images.length ? p.images : [null]).map(function (_, i) { return '<div class="g-item">' + media(p, i) + "</div>"; }).join("");
     var buttons = st === "soldout" ? '<span class="btn" aria-disabled="true">' + esc(t("soldout")) + "</span>" :
-      '<a class="btn" href="#" data-order="email">' + esc(t("orderEmail")) + "</a>" +
-      '<a class="btn ghost" href="#" data-order="insta">' + esc(t("orderInsta")) + "</a>" +
-      (S.whatsapp ? '<a class="btn ghost" href="#" data-order="wa">' + esc(t("orderWa")) + "</a>" : "");
+      (S.whatsapp ? '<a class="btn" href="#" data-order="wa">' + esc(t("orderWa")) + "</a>" : "") +
+      '<a class="btn' + (S.whatsapp ? " ghost" : "") + '" href="#" data-order="email">' + esc(t("orderEmail")) + "</a>" +
+      '<a class="btn ghost" href="#" data-order="insta">' + esc(t("orderInsta")) + "</a>";
 
     root.innerHTML =
       '<div class="gallery">' + gallery + "</div>" +
