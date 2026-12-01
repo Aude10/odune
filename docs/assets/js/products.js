@@ -57,7 +57,7 @@ window.ODUNE_PRODUCTS = [
     price: 160,
     status: "available",
     tone: "clay",
-    images: ["shop-tee-front.jpg", "shop-tee-back.jpg", "shop-tee-camel-embroidery.jpg", "shop-tee-back-embroidery.jpg", "shop-lifestyle-camel-collection.jpg"],
+    images: ["shop-tee-front.jpg", "shop-tee-back.jpg", "shop-lifestyle-camel-collection.jpg"],
     offer: {
       buy: 2, free: 1,
       freeItem: { en: "pair of socks", fr: "paire de chaussettes", ar: "زوج جوارب" },
