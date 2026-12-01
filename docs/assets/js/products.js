@@ -98,9 +98,9 @@ window.ODUNE_PRODUCTS = [
       { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Blind pre-order. The set will be revealed on 24 December, when I am back from my trek. Pre-order it now without seeing it at the launch price of AED 500 instead of AED 650. We will confirm the delivery date with you.",
-      fr: "Précommande à l'aveugle. Le set sera dévoilé le 24 décembre, à mon retour de trek. Précommandez-le dès maintenant sans l'avoir vu, au prix de lancement de 500 AED au lieu de 650 AED. Nous vous confirmerons la date de livraison.",
-      ar: "طلب مسبق دون رؤية القطعة. سيُكشف عن الطقم في ٢٤ ديسمبر بعد عودتي من الرحلة. اطلبه الآن بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. سنؤكد لك موعد التوصيل."
+      en: "Blind pre-order. The set will be revealed on 24 December, when I am back from my trek. Pre-order it now without seeing it at the launch price of AED 500 instead of AED 650. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
+      fr: "Précommande à l'aveugle. Le set sera dévoilé le 24 décembre, à mon retour de trek. Précommandez-le dès maintenant sans l'avoir vu, au prix de lancement de 500 AED au lieu de 650 AED. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
+      ar: "طلب مسبق دون رؤية القطعة. سيُكشف عن الطقم في ٢٤ ديسمبر بعد عودتي من الرحلة. اطلبه الآن بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
     },
     description: {
       en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
