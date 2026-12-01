@@ -355,3 +355,11 @@ html[lang="ar"] .details summary::after { margin-right: auto; }
 .race-side img { width: 100%; aspect-ratio: 3/4; object-fit: cover; }
 .gallery-grid .wide3 { grid-column: span 3; }
 @media (max-width: 720px) { .gallery-grid .wide3 { grid-column: span 2; } .race-photos { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- launch offers ---------- */
+.was { color: var(--ink-soft); font-weight: 400; margin-inline-end: .35em; text-decoration-thickness: 1px; }
+.badge.offer { top: auto; bottom: 14px; background: var(--gold); color: var(--ink); }
+.offer-note { background: var(--ink); color: var(--offwhite); padding: 14px 20px; font-size: 14px; margin: -12px 0 24px; }
+.offer-note strong { color: var(--gold); margin-inline-end: .4em; }
+.qty { flex-wrap: wrap; gap: 14px; }
+.offer-live { font-size: 13px; color: var(--terracotta); font-weight: 500; }

@@ -6,6 +6,9 @@
  * sizes:     each size has its own stock. Put stock: 0 when a size is sold out.
  * images:    files in docs/assets/img/ (portrait 4:5). Empty [] = ODUNE logo card in `tone` colour.
  * pairs:     true = the order asks for a number of pairs (socks).
+ * compareAt: old price shown crossed out (e.g. 650).
+ * offer:     launch offer for every `buy` items ordered: `free` x `freeItem` offered.
+ * badge:     optional text shown on the photo instead of the status (e.g. "Revealed 24 Dec").
  * tone:      colour of the logo card: "sand" | "clay" | "indigo" | "terracotta"
  * Texts in { en, fr, ar } are shown in the visitor's language.
  */
@@ -26,10 +29,15 @@ window.ODUNE_PRODUCTS = [
     price: 40,
     status: "available",
     tone: "sand",
-    images: [],
+    images: ["shop-socks.jpg", "shop-bundle-tee-socks.jpg"],
+    offer: {
+      buy: 3, free: 1,
+      freeItem: { en: "pair of socks", fr: "paire de chaussettes", ar: "زوج جوارب" },
+      text: { en: "Buy 3 pairs, get 1 more pair free.", fr: "3 paires achetées, 1 paire offerte.", ar: "اشترِ ٣ أزواج واحصل على زوج إضافي مجاناً." }
+    },
     sizes: [
-      { label: { en: "Women", fr: "Femme", ar: "نسائي" }, stock: 50 },
-      { label: { en: "Men", fr: "Homme", ar: "رجالي" }, stock: 50 }
+      { label: { en: "Women", fr: "Femme", ar: "نسائي" }, stock: 100 },
+      { label: { en: "Men", fr: "Homme", ar: "رجالي" }, stock: 100 }
     ],
     delivery: {
       en: "In stock. Delivered between 21 and 25 December.",
@@ -37,19 +45,24 @@ window.ODUNE_PRODUCTS = [
       ar: "متوفر. التوصيل بين ٢١ و٢٥ ديسمبر."
     },
     description: {
-      en: "Every journey into the desert starts with a first step. Our socks are made for the walk, the ride and every day in between.",
-      fr: "Chaque voyage dans le désert commence par un premier pas. Nos chaussettes sont faites pour la marche, la course et tous les jours entre les deux.",
-      ar: "كل رحلة إلى الصحراء تبدأ بخطوة أولى. جواربنا مصنوعة للمشي والركوب ولكل يوم بينهما."
+      en: "Every journey into the desert starts with a first step. Ribbed cream socks with chocolate heel and toe and an embroidered camel, made for the walk, the ride and every day in between.",
+      fr: "Chaque voyage dans le désert commence par un premier pas. Chaussettes côtelées crème, talon et pointe chocolat, chameau brodé : faites pour la marche, la course et tous les jours entre les deux.",
+      ar: "كل رحلة إلى الصحراء تبدأ بخطوة أولى. جوارب مضلّعة بلون كريمي مع كعب ومقدمة بلون الشوكولاتة وجمل مطرّز، للمشي والركوب ولكل يوم بينهما."
     }
   },
   {
     id: "the-first-ride",
     name: "The First Ride",
     type: { en: "T-shirt", fr: "T-shirt", ar: "تي شيرت" },
-    price: null,
+    price: 160,
     status: "available",
     tone: "clay",
-    images: [],
+    images: ["shop-tee-front.jpg", "shop-tee-back.jpg", "shop-tee-camel-embroidery.jpg", "shop-tee-back-embroidery.jpg", "shop-lifestyle-camel-collection.jpg"],
+    offer: {
+      buy: 2, free: 1,
+      freeItem: { en: "pair of socks", fr: "paire de chaussettes", ar: "زوج جوارب" },
+      text: { en: "Buy 2 T-shirts, get 1 pair of socks free.", fr: "2 T-shirts achetés, 1 paire de chaussettes offerte.", ar: "اشترِ ٢ تي شيرت واحصل على زوج جوارب مجاناً." }
+    },
     sizes: [
       { label: "M", stock: 10 },
       { label: "L", stock: 10 },
@@ -62,19 +75,21 @@ window.ODUNE_PRODUCTS = [
       ar: "متوفر. التوصيل بين ٢١ و٢٥ ديسمبر للمقيمين في دبي."
     },
     description: {
-      en: "For the first ride at dawn, when the track is still cool and the desert wakes up. Only 30 pieces.",
-      fr: "Pour la première course à l'aube, quand la piste est encore fraîche et que le désert se réveille. Seulement 30 pièces.",
-      ar: "للركوب الأول عند الفجر، حين يكون المضمار بارداً وتستيقظ الصحراء. ٣٠ قطعة فقط."
+      en: "For the first ride at dawn, when the track is still cool and the desert wakes up. Sand-coloured T-shirt with a camel embroidered on the chest and “Where the Desert Feels Like Home” embroidered on the back. Only 30 pieces.",
+      fr: "Pour la première course à l'aube, quand la piste est encore fraîche et que le désert se réveille. T-shirt couleur sable, chameau brodé sur la poitrine et « Where the Desert Feels Like Home » brodé dans le dos. Seulement 30 pièces.",
+      ar: "للركوب الأول عند الفجر، حين يكون المضمار بارداً وتستيقظ الصحراء. تي شيرت بلون الرمال، مع جمل مطرّز على الصدر وعبارة «Where the Desert Feels Like Home» مطرّزة على الظهر. ٣٠ قطعة فقط."
     }
   },
   {
-    id: "desert-silence",
-    name: "Desert Silence",
-    type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
-    price: null,
+    id: "desert-silence-the-rider-set",
+    name: "Desert Silence × The Rider",
+    type: { en: "Hoodie + pants set", fr: "Set hoodie + pantalon", ar: "طقم هودي + بنطال" },
+    price: 500,
+    compareAt: 650,
     status: "preorder",
     tone: "indigo",
     images: [],
+    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
     sizes: [
       { label: "S", stock: 1 },
       { label: "M", stock: 12 },
@@ -83,40 +98,14 @@ window.ODUNE_PRODUCTS = [
       { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Pre-order. We are choosing the perfect colour; your piece is made as soon as it is chosen. We will confirm the delivery date with you.",
-      fr: "Précommande. Nous choisissons la couleur parfaite ; votre pièce est fabriquée dès qu'elle est choisie. Nous vous confirmerons la date de livraison.",
-      ar: "طلب مسبق. نحن نختار اللون المثالي، وتُصنع قطعتك فور اختياره. سنؤكد لك موعد التوصيل."
+      en: "Blind pre-order. The set will be revealed on 24 December, when I am back from my trek. Pre-order it now without seeing it at the launch price of AED 500 instead of AED 650. We will confirm the delivery date with you.",
+      fr: "Précommande à l'aveugle. Le set sera dévoilé le 24 décembre, à mon retour de trek. Précommandez-le dès maintenant sans l'avoir vu, au prix de lancement de 500 AED au lieu de 650 AED. Nous vous confirmerons la date de livraison.",
+      ar: "طلب مسبق دون رؤية القطعة. سيُكشف عن الطقم في ٢٤ ديسمبر بعد عودتي من الرحلة. اطلبه الآن بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. سنؤكد لك موعد التوصيل."
     },
     description: {
-      en: "The silence of the dunes at night, the warmth you need when the desert cools down. Only 30 pieces.",
-      fr: "Le silence des dunes la nuit, la chaleur dont on a besoin quand le désert se rafraîchit. Seulement 30 pièces.",
-      ar: "صمت الكثبان في الليل، والدفء الذي تحتاجه حين تبرد الصحراء. ٣٠ قطعة فقط."
-    }
-  },
-  {
-    id: "the-rider",
-    name: "The Rider",
-    type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
-    price: null,
-    status: "preorder",
-    tone: "terracotta",
-    images: [],
-    sizes: [
-      { label: "S", stock: 1 },
-      { label: "M", stock: 12 },
-      { label: "L", stock: 12 },
-      { label: "XL", stock: 4 },
-      { label: "XXL", stock: 1 }
-    ],
-    delivery: {
-      en: "Pre-order. We are choosing the perfect colour; your piece is made as soon as it is chosen. We will confirm the delivery date with you.",
-      fr: "Précommande. Nous choisissons la couleur parfaite ; votre pièce est fabriquée dès qu'elle est choisie. Nous vous confirmerons la date de livraison.",
-      ar: "طلب مسبق. نحن نختار اللون المثالي، وتُصنع قطعتك فور اختياره. سنؤكد لك موعد التوصيل."
-    },
-    description: {
-      en: "Cut for the saddle and for the city. Made for those who ride, walk and keep moving. Only 30 pieces.",
-      fr: "Coupé pour la selle et pour la ville. Fait pour celles et ceux qui montent, marchent et avancent. Seulement 30 pièces.",
-      ar: "مصمم للسرج وللمدينة. لمن يركب ويمشي ويواصل التقدم. ٣٠ قطعة فقط."
+      en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
+      fr: "Un hoodie « Desert Silence » et un pantalon « The Rider » : la chaleur des dunes la nuit, coupé pour la selle et pour la ville. La taille choisie vaut pour les deux pièces ; s'il vous faut deux tailles différentes, précisez-le dans votre message. Seulement 30 sets.",
+      ar: "هودي «Desert Silence» وبنطال «The Rider»: دفء الكثبان ليلاً، بتصميم يناسب السرج والمدينة. المقاس الذي تختاره ينطبق على القطعتين؛ وإن احتجت مقاسين مختلفين فاذكر ذلك في رسالتك. ٣٠ طقماً فقط."
     }
   }
 ];

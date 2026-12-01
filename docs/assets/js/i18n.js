@@ -25,7 +25,8 @@ window.ODUNE_UI = {
     footAbout: "Born in the desert, made in the UAE. Limited editions crafted with small local makers.",
     footShop: "Shop", footAll: "All pieces", footHow: "How to order", footShip: "Delivery", footReturns: "Returns",
     footContact: "Contact", footTerms: "Terms", footPrivacy: "Privacy", footMade: "Made in the UAE",
-    announce: "Collection 01 · Limited editions · Delivery across the UAE"
+    offerTitle: "Launch offer", offerGot: "Free: {n} × {item}", msgOffer: "Launch offer, free", msgOfferSize: "socks size: Women or Men",
+    announce: "Launch offer · 3 pairs of socks = 1 free · 2 T-shirts = 1 free pair · Delivery across the UAE"
   },
   fr: {
     "nav.home": "Accueil", "nav.shop": "Boutique", "nav.about": "Notre histoire", "nav.info": "Livraison & FAQ",
@@ -48,7 +49,8 @@ window.ODUNE_UI = {
     footAbout: "Né dans le désert, fabriqué aux Émirats. Des éditions limitées réalisées avec de petits ateliers locaux.",
     footShop: "Boutique", footAll: "Toutes les pièces", footHow: "Comment commander", footShip: "Livraison", footReturns: "Retours",
     footContact: "Contact", footTerms: "Conditions de vente", footPrivacy: "Confidentialité", footMade: "Fabriqué aux Émirats",
-    announce: "Collection 01 · Éditions limitées · Livraison partout aux Émirats"
+    offerTitle: "Offre de lancement", offerGot: "Offert : {n} × {item}", msgOffer: "Offre de lancement, offert", msgOfferSize: "taille des chaussettes : femme ou homme",
+    announce: "Offre de lancement · 3 paires = 1 offerte · 2 T-shirts = 1 paire offerte · Livraison aux Émirats"
   },
   ar: {
     "nav.home": "الرئيسية", "nav.shop": "المتجر", "nav.about": "قصتنا", "nav.info": "التوصيل والأسئلة",
@@ -71,7 +73,8 @@ window.ODUNE_UI = {
     footAbout: "وُلدت في الصحراء وصُنعت في الإمارات. إصدارات محدودة مع ورش محلية صغيرة.",
     footShop: "المتجر", footAll: "جميع القطع", footHow: "طريقة الطلب", footShip: "التوصيل", footReturns: "الاستبدال والإرجاع",
     footContact: "تواصل معنا", footTerms: "شروط البيع", footPrivacy: "الخصوصية", footMade: "صُنع في الإمارات",
-    announce: "المجموعة ٠١ · إصدارات محدودة · التوصيل في جميع أنحاء الإمارات"
+    offerTitle: "عرض الإطلاق", offerGot: "مجاناً: {n} × {item}", msgOffer: "عرض الإطلاق، مجاناً", msgOfferSize: "مقاس الجوارب: نسائي أو رجالي",
+    announce: "عرض الإطلاق · ٣ أزواج جوارب = زوج مجاني · ٢ تي شيرت = زوج جوارب مجاني · التوصيل في الإمارات"
   }
 };
 
@@ -114,6 +117,11 @@ window.ODUNE_PAGES = {
     "follow.text": "Suivez l'aventure, les secrets du désert et la fabrication de chaque édition.",
     "shop.title": "La collection<span class=\"accent\">Limitée, locale, à vous.</span>",
     "shop.lead": "Chaque pièce est fabriquée en édition limitée, jamais réassortie. Choisissez la vôtre et envoyez-nous votre commande : nous la confirmons personnellement avec vous.",
+    "offers.label": "Offres de lancement",
+    "offers.title": "Pour bien commencer<span class=\"accent\">l'aventure.</span>",
+    "offers.1": "<strong>Chaussettes The First Step</strong> : 3 paires achetées, 1 paire offerte.",
+    "offers.2": "<strong>T-shirt The First Ride</strong> : 2 T-shirts achetés, 1 paire de chaussettes offerte.",
+    "offers.3": "<strong>Set Desert Silence × The Rider</strong> : hoodie + pantalon dévoilés le 24 décembre. Précommande à l'aveugle à 500 AED au lieu de 650 AED.",
     "good.label": "Bon à savoir",
     "good.title": "Des questions<span class=\"accent\">avant de commander ?</span>",
     "good.1": "<strong>Livraison</strong> : les pièces en stock sont livrées entre le 21 et le 25 décembre, partout aux Émirats. Autres pays sur demande.",
@@ -196,6 +204,11 @@ window.ODUNE_PAGES = {
     "follow.text": "تابع الرحلة، وحكايات الصحراء، وصناعة كل إصدار.",
     "shop.title": "المجموعة<span class=\"accent\">محدودة، محلية، لك.</span>",
     "shop.lead": "كل قطعة تُصنع بإصدار محدود دون إعادة إنتاج. اختر قطعتك وأرسل لنا طلبك: نؤكده معك شخصياً.",
+    "offers.label": "عروض الإطلاق",
+    "offers.title": "لبداية<span class=\"accent\">المغامرة.</span>",
+    "offers.1": "<strong>جوارب The First Step</strong>: اشترِ ٣ أزواج واحصل على زوج مجاناً.",
+    "offers.2": "<strong>تي شيرت The First Ride</strong>: اشترِ ٢ تي شيرت واحصل على زوج جوارب مجاناً.",
+    "offers.3": "<strong>طقم Desert Silence × The Rider</strong>: هودي وبنطال يُكشف عنهما في ٢٤ ديسمبر. اطلبه مسبقاً دون رؤيته بـ ٥٠٠ درهم بدلاً من ٦٥٠ درهماً.",
     "good.label": "معلومات مفيدة",
     "good.title": "لديك أسئلة<span class=\"accent\">قبل الطلب؟</span>",
     "good.1": "<strong>التوصيل</strong>: تُسلَّم القطع المتوفرة بين ٢١ و٢٥ ديسمبر في جميع أنحاء الإمارات. الدول الأخرى عند الطلب.",
