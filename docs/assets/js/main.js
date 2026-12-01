@@ -26,6 +26,11 @@
     });
   }
   function money(n) { return n == null ? t("priceSoon") : (lang === "ar" ? n + " " + L(S.currency) : L(S.currency) + " " + n); }
+  function priceHtml(p) {
+    return (p.compareAt ? '<s class="was">' + esc(money(p.compareAt)) + "</s> " : "") + esc(money(p.price));
+  }
+  function freeCount(p, n) { return p.offer ? Math.floor(n / p.offer.buy) * p.offer.free : 0; }
+  function offerHtml(p) { return p.offer ? '<p class="offer-note"><strong>' + esc(t("offerTitle")) + "</strong> " + esc(L(p.offer.text)) + "</p>" : ""; }
   function totalStock(p) { return (p.sizes || []).reduce(function (a, s) { return a + (s.stock || 0); }, 0); }
   function status(p) { return totalStock(p) === 0 ? "soldout" : p.status; }
 
@@ -105,10 +110,11 @@
   function card(p) {
     var st = status(p);
     return '<a class="card reveal" href="product.html?id=' + encodeURIComponent(p.id) + '">' +
-      '<div class="card-media">' + media(p) + '<span class="badge ' + st + '">' + esc(t(st)) + "</span></div>" +
+      '<div class="card-media">' + media(p) + '<span class="badge ' + st + '">' + esc(p.badge ? L(p.badge) : t(st)) + "</span>" +
+      (p.offer ? '<span class="badge offer">' + esc(t("offerTitle")) + "</span>" : "") + "</div>" +
       '<span class="card-type">' + esc(L(p.type)) + "</span>" +
       "<h3>" + esc(p.name) + "</h3>" +
-      '<div class="meta"><span>' + esc(money(p.price)) + "</span><span>" + esc(t("pieces", totalStock(p))) + "</span></div></a>";
+      '<div class="meta"><span>' + priceHtml(p) + "</span><span>" + esc(t("pieces", totalStock(p))) + "</span></div></a>";
   }
   function renderGrids() {
     document.querySelectorAll("[data-products]").forEach(function (el) {
@@ -144,14 +150,14 @@
       '<div class="product-info">' +
       '<span class="label">' + esc(L(p.type)) + " · " + esc(t(st)) + "</span>" +
       '<h1 class="product-title">' + esc(p.name) + "</h1>" +
-      '<div class="price">' + esc(money(p.price)) + "</div>" +
+      '<div class="price">' + priceHtml(p) + "</div>" +
       '<p class="edition">' + esc(t("pieces", totalStock(p))) + "</p>" +
-      '<p class="preorder-note">' + esc(L(p.delivery)) + "</p>" +
+      '<p class="preorder-note">' + esc(L(p.delivery)) + "</p>" + offerHtml(p) +
       (sizes ? '<fieldset class="sizes"><legend class="label label-ink">' + esc(t("size")) + "</legend>" + sizes + "</fieldset>" : "") +
       (st === "soldout" ? "" : '<fieldset class="qty"><legend class="label label-ink">' + esc(t(p.pairs ? "qtyPairs" : "qty")) + "</legend>" +
         '<div class="qty-box"><button type="button" data-q="-1" aria-label="' + esc(t("qtyLess")) + '">−</button>' +
         '<input type="number" id="qty" min="1" value="1" inputmode="numeric" aria-label="' + esc(t(p.pairs ? "qtyPairs" : "qty")) + '">' +
-        '<button type="button" data-q="1" aria-label="' + esc(t("qtyMore")) + '">+</button></div></fieldset>') +
+        '<button type="button" data-q="1" aria-label="' + esc(t("qtyMore")) + '">+</button></div><span class="offer-live" id="offer-live" aria-live="polite"></span></fieldset>') +
       '<div class="btn-row order-btns">' + buttons + "</div>" +
       '<div class="form-msg" id="msg" role="status"></div>' +
       '<div class="details">' +
@@ -171,6 +177,8 @@
       var n = parseInt(qtyEl && qtyEl.value, 10);
       n = isNaN(n) || n < 1 ? 1 : Math.min(n, Math.max(1, maxQty()));
       if (qtyEl) qtyEl.value = n;
+      var live = document.getElementById("offer-live"), f = freeCount(p, n);
+      if (live) live.textContent = f ? t("offerGot", f).replace("{item}", L(p.offer.freeItem)) : "";
       return n;
     }
     if (qtyEl) {
@@ -183,7 +191,8 @@
     function orderText() {
       var s = chosen();
       return t("msgHello") + "\n\n" + t("msgWant") + "\n" +
-        "• " + p.name + " (" + L(p.type) + ")" + (s ? " — " + t("msgSize") + ": " + L(s.label) : "") + " — " + t(p.pairs ? "msgPairs" : "msgQty") + ": " + qty() + " — " + t("msgPrice") + ": " + money(p.price) + "\n\n" +
+        "• " + p.name + " (" + L(p.type) + ")" + (s ? " — " + t("msgSize") + ": " + L(s.label) : "") + " — " + t(p.pairs ? "msgPairs" : "msgQty") + ": " + qty() + " — " + t("msgPrice") + ": " + money(p.price) + "\n" +
+        (freeCount(p, qty()) ? "• " + t("msgOffer") + ": " + freeCount(p, qty()) + " × " + L(p.offer.freeItem) + (p.offer.freeItem && !p.pairs ? " (" + t("msgOfferSize") + ")" : "") + "\n" : "") + "\n" +
         t("msgName") + "\n" + t("msgPhone") + "\n" + t("msgAddress") + "\n";
     }
     root.querySelectorAll("[data-order]").forEach(function (b) {
