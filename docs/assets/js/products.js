@@ -84,6 +84,7 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "desert-silence-the-rider-set",
+    sizeGuide: ["hoodie", "pants"],
     name: "Desert Silence × The Rider",
     type: { en: "Hoodie + pants set", fr: "Set hoodie + pantalon", ar: "طقم هودي + بنطال" },
     price: 500,
@@ -112,6 +113,7 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "desert-silence",
+    sizeGuide: ["hoodie"],
     name: "Desert Silence",
     type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
     price: 350,
@@ -135,6 +137,7 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "the-rider",
+    sizeGuide: ["pants"],
     name: "The Rider",
     type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
     price: 300,
@@ -157,3 +160,35 @@ window.ODUNE_PRODUCTS = [
     }
   }
 ];
+
+/*
+ * Size guides (Aude's chart, 23 Dec 2026), in inches, garment laid flat. Columns follow the site sizes (chart's 2XL = XXL).
+ * A product shows them with sizeGuide: ["hoodie"], ["pants"] or both.
+ */
+window.ODUNE_SIZE_GUIDES = {
+  sizes: ["S", "M", "L", "XL", "XXL"],
+  hoodie: {
+    title: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
+    rows: [
+      [{ en: "Chest", fr: "Poitrine", ar: "الصدر" }, [21, 22, 23, 24, 25]],
+      [{ en: "Bottom hem (hip), relaxed", fr: "Bas (hanches), au repos", ar: "الحافة السفلية (الورك) دون شد" }, [16.5, 17.5, 18.5, 19.5, 20.5]],
+      [{ en: "Length", fr: "Longueur", ar: "الطول" }, [26, 27, 28, 29, 30]],
+      [{ en: "Shoulder", fr: "Épaules", ar: "الكتف" }, [20, 21, 22, 23, 24]],
+      [{ en: "Sleeve", fr: "Manche", ar: "الكم" }, [23, 24, 25, 26, 27]],
+      [{ en: "Bicep", fr: "Biceps", ar: "العضد" }, [7.5, 8, 8.5, 9, 9.5]],
+      [{ en: "Cuff", fr: "Poignet", ar: "فتحة الكم" }, [3.5, 3.75, 4, 4.5, 5]]
+    ]
+  },
+  pants: {
+    title: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
+    rows: [
+      [{ en: "Waist, relaxed", fr: "Taille, au repos", ar: "الخصر دون شد" }, [13, 14, 14.5, 15, 15.5]],
+      [{ en: "Length", fr: "Longueur", ar: "الطول" }, [40, 41, 42, 43, 44]],
+      [{ en: "Thigh", fr: "Cuisse", ar: "الفخذ" }, [12, 12.5, 13.5, 14.5, 15]],
+      [{ en: "Hip", fr: "Hanches", ar: "الورك" }, [20, 21, 22, 23, 24]],
+      [{ en: "Knee", fr: "Genou", ar: "الركبة" }, [8.5, 9, 9.5, 10, 10.5]],
+      [{ en: "Leg opening", fr: "Bas de jambe", ar: "فتحة الساق" }, [3.5, 4, 4.5, 5, 5.5]],
+      [{ en: "Rise (U)", fr: "Fourche (U)", ar: "طول الحِجر (U)" }, [26, 27, 28, 29, 30]]
+    ]
+  }
+};

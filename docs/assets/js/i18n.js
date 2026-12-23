@@ -25,7 +25,7 @@ window.ODUNE_UI = {
     footAbout: "Born in the desert, made in the UAE. Limited editions crafted with small local makers.",
     footShop: "Shop", footAll: "All pieces", footHow: "How to order", footShip: "Delivery", footReturns: "Returns",
     footContact: "Contact", footTerms: "Terms", footPrivacy: "Privacy", footMade: "Made in the UAE",
-    shipCost: "* Delivery costs are paid by the customer.", offerTitle: "Launch offer", offerGot: "Free: {n} × {item}", msgOffer: "Launch offer, free", msgOfferSize: "socks size: Women or Men",
+    shipCost: "* Delivery costs are paid by the customer.", sgLink: "Size guide", sgHint: "Not sure of your size? Tap “Size guide” to see the measurements.", sgTitle: "Size guide", sgClose: "Close", sgMeasure: "Measurement", sgUnit: "Measurements in inches, taken with the garment laid flat.", offerTitle: "Launch offer", offerGot: "Free: {n} × {item}", msgOffer: "Launch offer, free", msgOfferSize: "socks size: Women or Men",
     announce: "Launch offer · 3 pairs of socks = 1 free · 2 T-shirts = 1 free pair · Delivery across the UAE"
   },
   fr: {
@@ -49,7 +49,7 @@ window.ODUNE_UI = {
     footAbout: "Né dans le désert, fabriqué aux Émirats. Des éditions limitées réalisées avec de petits ateliers locaux.",
     footShop: "Boutique", footAll: "Toutes les pièces", footHow: "Comment commander", footShip: "Livraison", footReturns: "Retours",
     footContact: "Contact", footTerms: "Conditions de vente", footPrivacy: "Confidentialité", footMade: "Fabriqué aux Émirats",
-    shipCost: "* Les frais de livraison sont à la charge du client.", offerTitle: "Offre de lancement", offerGot: "Offert : {n} × {item}", msgOffer: "Offre de lancement, offert", msgOfferSize: "taille des chaussettes : femme ou homme",
+    shipCost: "* Les frais de livraison sont à la charge du client.", sgLink: "Guide des tailles", sgHint: "Vous hésitez sur la taille ? Touchez « Guide des tailles » pour voir les mesures.", sgTitle: "Guide des tailles", sgClose: "Fermer", sgMeasure: "Mesure", sgUnit: "Mesures en pouces (inches), prises sur le vêtement à plat.", offerTitle: "Offre de lancement", offerGot: "Offert : {n} × {item}", msgOffer: "Offre de lancement, offert", msgOfferSize: "taille des chaussettes : femme ou homme",
     announce: "Offre de lancement · 3 paires = 1 offerte · 2 T-shirts = 1 paire offerte · Livraison aux Émirats"
   },
   ar: {
@@ -73,7 +73,7 @@ window.ODUNE_UI = {
     footAbout: "وُلدت في الصحراء وصُنعت في الإمارات. إصدارات محدودة مع ورش محلية صغيرة.",
     footShop: "المتجر", footAll: "جميع القطع", footHow: "طريقة الطلب", footShip: "التوصيل", footReturns: "الاستبدال والإرجاع",
     footContact: "تواصل معنا", footTerms: "شروط البيع", footPrivacy: "الخصوصية", footMade: "صُنع في الإمارات",
-    shipCost: "* تكاليف التوصيل على عاتق العميل.", offerTitle: "عرض الإطلاق", offerGot: "مجاناً: {n} × {item}", msgOffer: "عرض الإطلاق، مجاناً", msgOfferSize: "مقاس الجوارب: نسائي أو رجالي",
+    shipCost: "* تكاليف التوصيل على عاتق العميل.", sgLink: "دليل المقاسات", sgHint: "لست متأكداً من مقاسك؟ اضغط «دليل المقاسات» لرؤية القياسات.", sgTitle: "دليل المقاسات", sgClose: "إغلاق", sgMeasure: "القياس", sgUnit: "القياسات بالإنش، مأخوذة والقطعة ممدودة بشكل مسطّح.", offerTitle: "عرض الإطلاق", offerGot: "مجاناً: {n} × {item}", msgOffer: "عرض الإطلاق، مجاناً", msgOfferSize: "مقاس الجوارب: نسائي أو رجالي",
     announce: "عرض الإطلاق · ٣ أزواج جوارب = زوج مجاني · ٢ تي شيرت = زوج جوارب مجاني · التوصيل في الإمارات"
   }
 };

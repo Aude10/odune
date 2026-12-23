@@ -365,3 +365,28 @@ html[lang="ar"] .details summary::after { margin-right: auto; }
 .offer-live { font-size: 13px; color: var(--terracotta); font-weight: 500; }
 .ship-cost { font-size: 12px; color: var(--ink-soft); margin: 10px 0 0; }
 .mentor { font-style: italic; border-inline-start: 2px solid var(--gold); padding-inline-start: 16px; }
+
+/* Size guide (hoodie, pants, set) */
+.sg-hint { font-size: 12px; color: var(--ink-soft); margin: -12px 0 22px; }
+.sg-link { background: none; border: 0; padding: 0; font: inherit; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; letter-spacing: .02em; }
+.sg-link:hover { color: var(--terracotta); }
+.sg-dialog { border: 0; padding: 0; max-width: min(640px, calc(100vw - 24px)); width: 100%; background: var(--offwhite, #f4efe6); color: var(--ink); }
+.sg-dialog::backdrop { background: rgba(27, 20, 14, .55); }
+.sg-inner { padding: 28px 28px 32px; max-height: 85vh; overflow-y: auto; }
+.sg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.sg-top h2 { margin: 0; font-family: "EB Garamond", serif; font-weight: 500; font-size: 30px; }
+.sg-close { background: none; border: 0; font-size: 30px; line-height: 1; cursor: pointer; color: var(--ink); padding: 4px 8px; }
+.sg-h { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; margin: 22px 0 10px; color: var(--terracotta); font-weight: 500; }
+.sg-scroll { overflow-x: auto; }
+.sg-table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.sg-table th, .sg-table td { padding: 9px 10px; border-bottom: 1px solid var(--stone); text-align: center; white-space: nowrap; }
+.sg-table thead th { font-weight: 600; font-size: 12px; letter-spacing: .06em; }
+.sg-table tbody th { text-align: start; font-weight: 400; white-space: normal; min-width: 120px; }
+.sg-table thead th:first-child { text-align: start; }
+@media (max-width: 600px) {
+  .sg-inner { padding: 20px 14px 24px; }
+  .sg-table { font-size: 12px; }
+  .sg-table th, .sg-table td { padding: 8px 5px; }
+  .sg-table tbody th { min-width: 0; }
+}
+.sg-unit { font-size: 12px; color: var(--ink-soft); margin: 0 0 4px; }
