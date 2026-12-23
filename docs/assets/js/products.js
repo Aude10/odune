@@ -42,9 +42,9 @@ window.ODUNE_PRODUCTS = [
       { label: { en: "Men", fr: "Homme", ar: "رجالي" }, stock: 100 }
     ],
     delivery: {
-      en: "In stock. Delivered between 21 and 25 December.",
-      fr: "En stock. Livraison entre le 21 et le 25 décembre.",
-      ar: "متوفر. التوصيل بين ٢١ و٢٥ ديسمبر."
+      en: "In stock. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "En stock. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "متوفر. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "Every journey into the desert starts with a first step. Ribbed cream socks with chocolate heel and toe and an embroidered camel, made for the walk, the ride and every day in between.",
@@ -72,9 +72,9 @@ window.ODUNE_PRODUCTS = [
       { label: "XXL", stock: 5 }
     ],
     delivery: {
-      en: "In stock. Delivery between 21 and 25 December for Dubai residents.",
-      fr: "En stock. Livraison entre le 21 et le 25 décembre pour les résidents de Dubaï.",
-      ar: "متوفر. التوصيل بين ٢١ و٢٥ ديسمبر للمقيمين في دبي."
+      en: "In stock. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "En stock. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "متوفر. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "For the first ride at dawn, when the track is still cool and the desert wakes up. Sand-coloured T-shirt with a camel embroidered on the chest and “Where the Desert Feels Like Home” embroidered on the back. Only 30 pieces.",
