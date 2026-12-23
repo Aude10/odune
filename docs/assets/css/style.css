@@ -364,3 +364,4 @@ html[lang="ar"] .details summary::after { margin-right: auto; }
 .qty { flex-wrap: wrap; gap: 14px; }
 .offer-live { font-size: 13px; color: var(--terracotta); font-weight: 500; }
 .ship-cost { font-size: 12px; color: var(--ink-soft); margin: 10px 0 0; }
+.mentor { font-style: italic; border-inline-start: 2px solid var(--gold); padding-inline-start: 16px; }
