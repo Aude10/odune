@@ -160,6 +160,7 @@
         '<input type="number" id="qty" min="1" value="1" inputmode="numeric" aria-label="' + esc(t(p.pairs ? "qtyPairs" : "qty")) + '">' +
         '<button type="button" data-q="1" aria-label="' + esc(t("qtyMore")) + '">+</button></div><span class="offer-live" id="offer-live" aria-live="polite"></span></fieldset>') +
       '<div class="btn-row order-btns">' + buttons + "</div>" +
+      '<p class="ship-cost">' + esc(t("shipCost")) + "</p>" +
       '<div class="form-msg" id="msg" role="status"></div>' +
       '<div class="details">' +
       "<details open><summary>" + esc(t("pieceTitle")) + "</summary><p>" + esc(L(p.description)) + "</p></details>" +

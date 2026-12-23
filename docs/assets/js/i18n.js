@@ -25,7 +25,7 @@ window.ODUNE_UI = {
     footAbout: "Born in the desert, made in the UAE. Limited editions crafted with small local makers.",
     footShop: "Shop", footAll: "All pieces", footHow: "How to order", footShip: "Delivery", footReturns: "Returns",
     footContact: "Contact", footTerms: "Terms", footPrivacy: "Privacy", footMade: "Made in the UAE",
-    offerTitle: "Launch offer", offerGot: "Free: {n} × {item}", msgOffer: "Launch offer, free", msgOfferSize: "socks size: Women or Men",
+    shipCost: "* Delivery costs are paid by the customer.", offerTitle: "Launch offer", offerGot: "Free: {n} × {item}", msgOffer: "Launch offer, free", msgOfferSize: "socks size: Women or Men",
     announce: "Launch offer · 3 pairs of socks = 1 free · 2 T-shirts = 1 free pair · Delivery across the UAE"
   },
   fr: {
@@ -49,7 +49,7 @@ window.ODUNE_UI = {
     footAbout: "Né dans le désert, fabriqué aux Émirats. Des éditions limitées réalisées avec de petits ateliers locaux.",
     footShop: "Boutique", footAll: "Toutes les pièces", footHow: "Comment commander", footShip: "Livraison", footReturns: "Retours",
     footContact: "Contact", footTerms: "Conditions de vente", footPrivacy: "Confidentialité", footMade: "Fabriqué aux Émirats",
-    offerTitle: "Offre de lancement", offerGot: "Offert : {n} × {item}", msgOffer: "Offre de lancement, offert", msgOfferSize: "taille des chaussettes : femme ou homme",
+    shipCost: "* Les frais de livraison sont à la charge du client.", offerTitle: "Offre de lancement", offerGot: "Offert : {n} × {item}", msgOffer: "Offre de lancement, offert", msgOfferSize: "taille des chaussettes : femme ou homme",
     announce: "Offre de lancement · 3 paires = 1 offerte · 2 T-shirts = 1 paire offerte · Livraison aux Émirats"
   },
   ar: {
@@ -73,7 +73,7 @@ window.ODUNE_UI = {
     footAbout: "وُلدت في الصحراء وصُنعت في الإمارات. إصدارات محدودة مع ورش محلية صغيرة.",
     footShop: "المتجر", footAll: "جميع القطع", footHow: "طريقة الطلب", footShip: "التوصيل", footReturns: "الاستبدال والإرجاع",
     footContact: "تواصل معنا", footTerms: "شروط البيع", footPrivacy: "الخصوصية", footMade: "صُنع في الإمارات",
-    offerTitle: "عرض الإطلاق", offerGot: "مجاناً: {n} × {item}", msgOffer: "عرض الإطلاق، مجاناً", msgOfferSize: "مقاس الجوارب: نسائي أو رجالي",
+    shipCost: "* تكاليف التوصيل على عاتق العميل.", offerTitle: "عرض الإطلاق", offerGot: "مجاناً: {n} × {item}", msgOffer: "عرض الإطلاق، مجاناً", msgOfferSize: "مقاس الجوارب: نسائي أو رجالي",
     announce: "عرض الإطلاق · ٣ أزواج جوارب = زوج مجاني · ٢ تي شيرت = زوج جوارب مجاني · التوصيل في الإمارات"
   }
 };

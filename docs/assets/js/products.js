@@ -112,10 +112,10 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "desert-silence",
-    draft: true, // hidden until Aude gives the price and the photos (not worn + worn)
+    draft: true, // hidden until the photos (not worn + worn) and the stock are confirmed
     name: "Desert Silence",
     type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
-    price: null, // TODO price in AED from Aude
+    price: 350,
     status: "preorder",
     tone: "indigo",
     images: [], // TODO e.g. ["hoodie-flat.jpg", "hoodie-worn.jpg"]
@@ -136,10 +136,10 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "the-rider",
-    draft: true, // hidden until Aude gives the price and the photos (not worn + worn)
+    draft: true, // hidden until the photos (not worn + worn) and the stock are confirmed
     name: "The Rider",
     type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
-    price: null, // TODO price in AED from Aude
+    price: 300,
     status: "preorder",
     tone: "terracotta",
     images: [], // TODO e.g. ["pants-flat.jpg", "pants-worn.jpg"]
