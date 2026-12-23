@@ -60,7 +60,7 @@ window.ODUNE_PRODUCTS = [
     price: 160,
     status: "available",
     tone: "clay",
-    images: ["shop-tee-front.jpg", "shop-tee-back.jpg", "shop-tshirt-01-face.jpg", "shop-tshirt-02-trois-quarts.jpg", "shop-tshirt-04-dos-desert.jpg", "shop-tshirt-03-detail-broderie.jpg", "shop-lifestyle-camel-collection.jpg"],
+    images: ["shop-tshirt-04-dos-desert.jpg", "shop-tee-front.jpg", "shop-tee-back.jpg", "shop-tshirt-02-trois-quarts.jpg", "shop-tshirt-03-detail-broderie.jpg", "shop-lifestyle-camel-collection.jpg"],
     offer: {
       buy: 2, free: 1,
       freeItem: { en: "pair of socks", fr: "paire de chaussettes", ar: "زوج جوارب" },
@@ -90,7 +90,7 @@ window.ODUNE_PRODUCTS = [
     type: { en: "Hoodie + pants set", fr: "Set hoodie + pantalon", ar: "طقم هودي + بنطال" },
     price: 500,
     compareAt: 650,
-    status: "preorder",
+    status: "available",
     tone: "indigo",
     // worn first, then not worn
     images: ["shop-set-01-porte-face.jpg", "shop-set-08-non-porte.jpg", "shop-set-02-porte-dos.jpg", "shop-set-03-porte-profil.jpg", "shop-set-05-porte-desert.jpg", "shop-set-06-porte-desert-chameau.jpg", "shop-set-04-porte-face-lierre.jpg"],
@@ -98,9 +98,9 @@ window.ODUNE_PRODUCTS = [
     stockFrom: ["desert-silence", "the-rider"],
     sizes: [{ label: "S" }, { label: "M" }, { label: "L" }, { label: "XL" }, { label: "XXL" }],
     delivery: {
-      en: "Pre-order at the launch price of AED 500 instead of AED 650. Delivered anywhere in the UAE within 7 days of payment.",
-      fr: "Précommande au prix de lancement de 500 AED au lieu de 650 AED. Livraison partout aux Émirats sous 7 jours après le paiement.",
-      ar: "طلب مسبق بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
+      en: "In stock, at the launch price of AED 500 instead of AED 650. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "En stock, au prix de lancement de 500 AED au lieu de 650 AED. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "متوفر بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
@@ -114,7 +114,7 @@ window.ODUNE_PRODUCTS = [
     name: "Desert Silence",
     type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
     price: 350,
-    status: "preorder",
+    status: "available",
     tone: "indigo",
     images: ["shop-hoodie-01-porte-face.jpg", "shop-hoodie-04-non-porte-face.jpg", "shop-hoodie-02-porte-dos.jpg", "shop-hoodie-05-non-porte-dos.jpg", "shop-hoodie-03-porte-face-lierre.jpg", "shop-hoodie-06-detail-broderie.jpg"],
     // stock left after the sales of 23 Dec; the set takes its stock from these numbers
@@ -122,9 +122,9 @@ window.ODUNE_PRODUCTS = [
       { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 10 }, { label: "XL", stock: 3 }, { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
-      fr: "Précommande. Livraison partout aux Émirats sous 7 jours après le paiement.",
-      ar: "طلب مسبق. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
+      en: "In stock. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "En stock. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "متوفر. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "The silence of the dunes at night, the warmth you need when the desert cools down. Also available as a set with The Rider pants.",
@@ -138,7 +138,7 @@ window.ODUNE_PRODUCTS = [
     name: "The Rider",
     type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
     price: 300,
-    status: "preorder",
+    status: "available",
     tone: "terracotta",
     images: ["shop-pantalon-01-porte-face.jpg", "shop-pantalon-04-non-porte-plie.jpg", "shop-pantalon-02-porte-cote.jpg", "shop-pantalon-03-porte-marche.jpg", "shop-pantalon-05-detail-broderie.jpg"],
     // stock left after the sales of 23 Dec; the set takes its stock from these numbers
@@ -146,9 +146,9 @@ window.ODUNE_PRODUCTS = [
       { label: "S", stock: 1 }, { label: "M", stock: 11 }, { label: "L", stock: 11 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
-      fr: "Précommande. Livraison partout aux Émirats sous 7 jours après le paiement.",
-      ar: "طلب مسبق. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
+      en: "In stock. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "En stock. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "متوفر. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "Cut for the saddle and for the city. Made for those who ride, walk and keep moving. Also available as a set with the Desert Silence hoodie.",
