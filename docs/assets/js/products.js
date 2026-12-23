@@ -100,9 +100,9 @@ window.ODUNE_PRODUCTS = [
       { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Pre-order at the launch price of AED 500 instead of AED 650. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
-      fr: "Précommande au prix de lancement de 500 AED au lieu de 650 AED. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
-      ar: "طلب مسبق بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+      en: "Pre-order at the launch price of AED 500 instead of AED 650. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "Précommande au prix de lancement de 500 AED au lieu de 650 AED. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "طلب مسبق بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
@@ -123,9 +123,9 @@ window.ODUNE_PRODUCTS = [
       { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Pre-order. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
-      fr: "Précommande. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
-      ar: "طلب مسبق. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+      en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "Précommande. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "طلب مسبق. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "The silence of the dunes at night, the warmth you need when the desert cools down. Also available as a set with The Rider pants.",
@@ -146,9 +146,9 @@ window.ODUNE_PRODUCTS = [
       { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Pre-order. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
-      fr: "Précommande. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
-      ar: "طلب مسبق. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+      en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "Précommande. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "طلب مسبق. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "Cut for the saddle and for the city. Made for those who ride, walk and keep moving. Also available as a set with the Desert Silence hoodie.",
