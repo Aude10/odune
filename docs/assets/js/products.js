@@ -5,6 +5,8 @@
  * status:    "available" (in stock) | "preorder" | "soldout"
  * sizes:     each size has its own stock. Put stock: 0 when a size is sold out.
  * images:    files in docs/assets/img/ (portrait 4:5). Empty [] = ODUNE logo card in `tone` colour.
+ *            Put the photo of the piece being worn in the list as well (e.g. "hoodie-worn.jpg").
+ * draft:     true = hidden from the shop (not live yet). Preview it with ?preview=1 in the address.
  * pairs:     true = the order asks for a number of pairs (socks).
  * compareAt: old price shown crossed out (e.g. 650).
  * offer:     launch offer for every `buy` items ordered: `free` x `freeItem` offered.
@@ -29,7 +31,7 @@ window.ODUNE_PRODUCTS = [
     price: 40,
     status: "available",
     tone: "sand",
-    images: ["shop-socks.jpg", "shop-bundle-tee-socks.jpg"],
+    images: ["shop-chaussettes-01-portees.jpg", "shop-socks.jpg", "shop-chaussettes-02-sur-chameau.jpg", "shop-chaussettes-03-detail.jpg", "shop-bundle-tee-socks.jpg"],
     offer: {
       buy: 3, free: 1,
       freeItem: { en: "pair of socks", fr: "paire de chaussettes", ar: "زوج جوارب" },
@@ -57,7 +59,7 @@ window.ODUNE_PRODUCTS = [
     price: 160,
     status: "available",
     tone: "clay",
-    images: ["shop-tee-front.jpg", "shop-tee-back.jpg", "shop-lifestyle-camel-collection.jpg"],
+    images: ["shop-tee-front.jpg", "shop-tee-back.jpg", "shop-tshirt-01-face.jpg", "shop-tshirt-02-trois-quarts.jpg", "shop-tshirt-04-dos-desert.jpg", "shop-tshirt-03-detail-broderie.jpg", "shop-lifestyle-camel-collection.jpg"],
     offer: {
       buy: 2, free: 1,
       freeItem: { en: "pair of socks", fr: "paire de chaussettes", ar: "زوج جوارب" },
@@ -82,14 +84,15 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "desert-silence-the-rider-set",
+    sizeGuide: ["hoodie", "pants"],
     name: "Desert Silence × The Rider",
     type: { en: "Hoodie + pants set", fr: "Set hoodie + pantalon", ar: "طقم هودي + بنطال" },
     price: 500,
     compareAt: 650,
     status: "preorder",
     tone: "indigo",
-    images: [],
-    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
+    // worn first, then not worn
+    images: ["shop-set-01-porte-face.jpg", "shop-set-08-non-porte.jpg", "shop-set-02-porte-dos.jpg", "shop-set-03-porte-profil.jpg", "shop-set-05-porte-desert.jpg", "shop-set-06-porte-desert-chameau.jpg", "shop-set-04-porte-face-lierre.jpg"],
     sizes: [
       { label: "S", stock: 1 },
       { label: "M", stock: 12 },
@@ -98,14 +101,94 @@ window.ODUNE_PRODUCTS = [
       { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Blind pre-order. The set will be revealed on 24 December, when I am back from my trek. Pre-order it now without seeing it at the launch price of AED 500 instead of AED 650. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
-      fr: "Précommande à l'aveugle. Le set sera dévoilé le 24 décembre, à mon retour de trek. Précommandez-le dès maintenant sans l'avoir vu, au prix de lancement de 500 AED au lieu de 650 AED. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
-      ar: "طلب مسبق دون رؤية القطعة. سيُكشف عن الطقم في ٢٤ ديسمبر بعد عودتي من الرحلة. اطلبه الآن بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+      en: "Pre-order at the launch price of AED 500 instead of AED 650. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "Précommande au prix de lancement de 500 AED au lieu de 650 AED. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "طلب مسبق بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
     },
     description: {
       en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
       fr: "Un hoodie « Desert Silence » et un pantalon « The Rider » : la chaleur des dunes la nuit, coupé pour la selle et pour la ville. La taille choisie vaut pour les deux pièces ; s'il vous faut deux tailles différentes, précisez-le dans votre message. Seulement 30 sets.",
       ar: "هودي «Desert Silence» وبنطال «The Rider»: دفء الكثبان ليلاً، بتصميم يناسب السرج والمدينة. المقاس الذي تختاره ينطبق على القطعتين؛ وإن احتجت مقاسين مختلفين فاذكر ذلك في رسالتك. ٣٠ طقماً فقط."
     }
+  },
+  {
+    id: "desert-silence",
+    sizeGuide: ["hoodie"],
+    name: "Desert Silence",
+    type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
+    price: 350,
+    status: "preorder",
+    tone: "indigo",
+    images: ["shop-hoodie-01-porte-face.jpg", "shop-hoodie-04-non-porte-face.jpg", "shop-hoodie-02-porte-dos.jpg", "shop-hoodie-05-non-porte-dos.jpg", "shop-hoodie-03-porte-face-lierre.jpg", "shop-hoodie-06-detail-broderie.jpg"],
+    // same stock as the set (Aude, 23 Dec): update the set and this piece together
+    sizes: [
+      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
+    ],
+    delivery: {
+      en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "Précommande. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "طلب مسبق. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
+    },
+    description: {
+      en: "The silence of the dunes at night, the warmth you need when the desert cools down. Also available as a set with The Rider pants.",
+      fr: "Le silence des dunes la nuit, la chaleur dont on a besoin quand le désert se rafraîchit. Existe aussi en set avec le pantalon The Rider.",
+      ar: "صمت الكثبان في الليل، والدفء الذي تحتاجه حين تبرد الصحراء. متوفر أيضاً كطقم مع بنطال The Rider."
+    }
+  },
+  {
+    id: "the-rider",
+    sizeGuide: ["pants"],
+    name: "The Rider",
+    type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
+    price: 300,
+    status: "preorder",
+    tone: "terracotta",
+    images: ["shop-pantalon-01-porte-face.jpg", "shop-pantalon-04-non-porte-plie.jpg", "shop-pantalon-02-porte-cote.jpg", "shop-pantalon-03-porte-marche.jpg", "shop-pantalon-05-detail-broderie.jpg"],
+    // same stock as the set (Aude, 23 Dec): update the set and this piece together
+    sizes: [
+      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
+    ],
+    delivery: {
+      en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
+      fr: "Précommande. Livraison partout aux Émirats sous 7 jours après le paiement.",
+      ar: "طلب مسبق. التوصيل إلى أي مكان في الإمارات خلال ٧ أيام من الدفع."
+    },
+    description: {
+      en: "Cut for the saddle and for the city. Made for those who ride, walk and keep moving. Also available as a set with the Desert Silence hoodie.",
+      fr: "Coupé pour la selle et pour la ville. Fait pour celles et ceux qui montent, marchent et avancent. Existe aussi en set avec le hoodie Desert Silence.",
+      ar: "مصمم للسرج وللمدينة. لمن يركب ويمشي ويواصل التقدم. متوفر أيضاً كطقم مع هودي Desert Silence."
+    }
   }
 ];
+
+/*
+ * Size guides (Aude's chart, 23 Dec 2026), in inches, garment laid flat. Columns follow the site sizes (chart's 2XL = XXL).
+ * A product shows them with sizeGuide: ["hoodie"], ["pants"] or both.
+ */
+window.ODUNE_SIZE_GUIDES = {
+  sizes: ["S", "M", "L", "XL", "XXL"],
+  hoodie: {
+    title: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
+    rows: [
+      [{ en: "Chest", fr: "Poitrine", ar: "الصدر" }, [21, 22, 23, 24, 25]],
+      [{ en: "Bottom hem (hip), relaxed", fr: "Bas (hanches), au repos", ar: "الحافة السفلية (الورك) دون شد" }, [16.5, 17.5, 18.5, 19.5, 20.5]],
+      [{ en: "Length", fr: "Longueur", ar: "الطول" }, [26, 27, 28, 29, 30]],
+      [{ en: "Shoulder", fr: "Épaules", ar: "الكتف" }, [20, 21, 22, 23, 24]],
+      [{ en: "Sleeve", fr: "Manche", ar: "الكم" }, [23, 24, 25, 26, 27]],
+      [{ en: "Bicep", fr: "Biceps", ar: "العضد" }, [7.5, 8, 8.5, 9, 9.5]],
+      [{ en: "Cuff", fr: "Poignet", ar: "فتحة الكم" }, [3.5, 3.75, 4, 4.5, 5]]
+    ]
+  },
+  pants: {
+    title: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
+    rows: [
+      [{ en: "Waist, relaxed", fr: "Taille, au repos", ar: "الخصر دون شد" }, [13, 14, 14.5, 15, 15.5]],
+      [{ en: "Length", fr: "Longueur", ar: "الطول" }, [40, 41, 42, 43, 44]],
+      [{ en: "Thigh", fr: "Cuisse", ar: "الفخذ" }, [12, 12.5, 13.5, 14.5, 15]],
+      [{ en: "Hip", fr: "Hanches", ar: "الورك" }, [20, 21, 22, 23, 24]],
+      [{ en: "Knee", fr: "Genou", ar: "الركبة" }, [8.5, 9, 9.5, 10, 10.5]],
+      [{ en: "Leg opening", fr: "Bas de jambe", ar: "فتحة الساق" }, [3.5, 4, 4.5, 5, 5.5]],
+      [{ en: "Rise (U)", fr: "Fourche (U)", ar: "طول الحِجر (U)" }, [26, 27, 28, 29, 30]]
+    ]
+  }
+};

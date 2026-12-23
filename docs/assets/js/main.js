@@ -1,7 +1,8 @@
 /* ODUNE — header/footer, language switch (EN/FR/AR), shop grid and product page. No dependencies. */
 (function () {
   var S = window.ODUNE_SETTINGS || {};
-  var P = window.ODUNE_PRODUCTS || [];
+  var PREVIEW = new URLSearchParams(location.search).get("preview") === "1";
+  var P = (window.ODUNE_PRODUCTS || []).filter(function (p) { return PREVIEW || !p.draft; });
   var UI = window.ODUNE_UI || {};
   var PAGES = window.ODUNE_PAGES || {};
   var LANGS = ["en", "fr", "ar"];
@@ -123,6 +124,22 @@
     });
   }
 
+  function sizeGuideHtml(p) {
+    var G = window.ODUNE_SIZE_GUIDES;
+    if (!G || !p.sizeGuide || !p.sizeGuide.length) return "";
+    var head = "<tr><th scope=\"col\">" + esc(t("sgMeasure")) + "</th>" + G.sizes.map(function (z) { return '<th scope="col">' + esc(z) + "</th>"; }).join("") + "</tr>";
+    var tables = p.sizeGuide.map(function (k) {
+      var g = G[k]; if (!g) return "";
+      return '<h3 class="sg-h">' + esc(L(g.title)) + '</h3><div class="sg-scroll"><table class="sg-table"><thead>' + head + "</thead><tbody>" +
+        g.rows.map(function (r) { return '<tr><th scope="row">' + esc(L(r[0])) + "</th>" + r[1].map(function (v) { return "<td>" + esc(v) + "</td>"; }).join("") + "</tr>"; }).join("") +
+        "</tbody></table></div>";
+    }).join("");
+    return '<p class="sg-hint">' + esc(t("sgHint")) + ' <button type="button" class="sg-link" data-sg>' + esc(t("sgLink")) + "</button></p>" +
+      '<dialog class="sg-dialog" id="sg-dialog" aria-labelledby="sg-title"><div class="sg-inner">' +
+      '<div class="sg-top"><h2 id="sg-title">' + esc(t("sgTitle")) + '</h2><button type="button" class="sg-close" data-sg-close aria-label="' + esc(t("sgClose")) + '">×</button></div>' +
+      '<p class="sg-unit">' + esc(t("sgUnit")) + "</p>" + tables + "</div></dialog>";
+  }
+
   function renderProduct() {
     var root = document.getElementById("product");
     if (!root) return;
@@ -153,12 +170,13 @@
       '<div class="price">' + priceHtml(p) + "</div>" +
       '<p class="edition">' + esc(t("pieces", totalStock(p))) + "</p>" +
       '<p class="preorder-note">' + esc(L(p.delivery)) + "</p>" + offerHtml(p) +
-      (sizes ? '<fieldset class="sizes"><legend class="label label-ink">' + esc(t("size")) + "</legend>" + sizes + "</fieldset>" : "") +
+      (sizes ? '<fieldset class="sizes"><legend class="label label-ink">' + esc(t("size")) + "</legend>" + sizes + "</fieldset>" : "") + sizeGuideHtml(p) +
       (st === "soldout" ? "" : '<fieldset class="qty"><legend class="label label-ink">' + esc(t(p.pairs ? "qtyPairs" : "qty")) + "</legend>" +
         '<div class="qty-box"><button type="button" data-q="-1" aria-label="' + esc(t("qtyLess")) + '">−</button>' +
         '<input type="number" id="qty" min="1" value="1" inputmode="numeric" aria-label="' + esc(t(p.pairs ? "qtyPairs" : "qty")) + '">' +
         '<button type="button" data-q="1" aria-label="' + esc(t("qtyMore")) + '">+</button></div><span class="offer-live" id="offer-live" aria-live="polite"></span></fieldset>') +
       '<div class="btn-row order-btns">' + buttons + "</div>" +
+      '<p class="ship-cost">' + esc(t("shipCost")) + "</p>" +
       '<div class="form-msg" id="msg" role="status"></div>' +
       '<div class="details">' +
       "<details open><summary>" + esc(t("pieceTitle")) + "</summary><p>" + esc(L(p.description)) + "</p></details>" +
@@ -167,6 +185,12 @@
       "</div></div>";
 
     var msg = document.getElementById("msg");
+    var sgBtn = root.querySelector("[data-sg]"), sgDlg = document.getElementById("sg-dialog");
+    if (sgBtn && sgDlg) {
+      sgBtn.addEventListener("click", function () { if (sgDlg.showModal) sgDlg.showModal(); else sgDlg.setAttribute("open", ""); });
+      sgDlg.querySelector("[data-sg-close]").addEventListener("click", function () { sgDlg.close ? sgDlg.close() : sgDlg.removeAttribute("open"); });
+      sgDlg.addEventListener("click", function (e) { if (e.target === sgDlg && sgDlg.close) sgDlg.close(); });
+    }
     function chosen() {
       var r = root.querySelector('input[name="size"]:checked');
       return r ? p.sizes[+r.value] : null;
