@@ -2,6 +2,16 @@
 (function () {
   var S = window.ODUNE_SETTINGS || {};
   var PREVIEW = new URLSearchParams(location.search).get("preview") === "1";
+  (window.ODUNE_PRODUCTS || []).forEach(function (p, _, all) {
+    if (!p.stockFrom) return;
+    var parts = p.stockFrom.map(function (id) { return all.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
+    p.sizes.forEach(function (s) {
+      s.stock = Math.min.apply(null, parts.map(function (x) {
+        var m = (x.sizes || []).filter(function (y) { return y.label === s.label; })[0];
+        return m ? m.stock || 0 : 0;
+      }));
+    });
+  });
   var P = (window.ODUNE_PRODUCTS || []).filter(function (p) { return PREVIEW || !p.draft; });
   var UI = window.ODUNE_UI || {};
   var PAGES = window.ODUNE_PAGES || {};

@@ -4,6 +4,7 @@
  * price:     number in AED, or null while the price is not set ("Price coming soon").
  * status:    "available" (in stock) | "preorder" | "soldout"
  * sizes:     each size has its own stock. Put stock: 0 when a size is sold out.
+ * stockFrom: ids of the pieces a set is made of: its stock per size = the smallest of theirs.
  * images:    files in docs/assets/img/ (portrait 4:5). Empty [] = ODUNE logo card in `tone` colour.
  *            Put the photo of the piece being worn in the list as well (e.g. "hoodie-worn.jpg").
  * draft:     true = hidden from the shop (not live yet). Preview it with ?preview=1 in the address.
@@ -93,13 +94,9 @@ window.ODUNE_PRODUCTS = [
     tone: "indigo",
     // worn first, then not worn
     images: ["shop-set-01-porte-face.jpg", "shop-set-08-non-porte.jpg", "shop-set-02-porte-dos.jpg", "shop-set-03-porte-profil.jpg", "shop-set-05-porte-desert.jpg", "shop-set-06-porte-desert-chameau.jpg", "shop-set-04-porte-face-lierre.jpg"],
-    sizes: [
-      { label: "S", stock: 1 },
-      { label: "M", stock: 12 },
-      { label: "L", stock: 12 },
-      { label: "XL", stock: 4 },
-      { label: "XXL", stock: 1 }
-    ],
+    // the set's stock is worked out from the hoodie and pants below (smallest of the two, per size)
+    stockFrom: ["desert-silence", "the-rider"],
+    sizes: [{ label: "S" }, { label: "M" }, { label: "L" }, { label: "XL" }, { label: "XXL" }],
     delivery: {
       en: "Pre-order at the launch price of AED 500 instead of AED 650. Delivered anywhere in the UAE within 7 days of payment.",
       fr: "Précommande au prix de lancement de 500 AED au lieu de 650 AED. Livraison partout aux Émirats sous 7 jours après le paiement.",
@@ -120,9 +117,9 @@ window.ODUNE_PRODUCTS = [
     status: "preorder",
     tone: "indigo",
     images: ["shop-hoodie-01-porte-face.jpg", "shop-hoodie-04-non-porte-face.jpg", "shop-hoodie-02-porte-dos.jpg", "shop-hoodie-05-non-porte-dos.jpg", "shop-hoodie-03-porte-face-lierre.jpg", "shop-hoodie-06-detail-broderie.jpg"],
-    // same stock as the set (Aude, 23 Dec): update the set and this piece together
+    // stock left after the sales of 23 Dec; the set takes its stock from these numbers
     sizes: [
-      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
+      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 10 }, { label: "XL", stock: 3 }, { label: "XXL", stock: 1 }
     ],
     delivery: {
       en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
@@ -144,9 +141,9 @@ window.ODUNE_PRODUCTS = [
     status: "preorder",
     tone: "terracotta",
     images: ["shop-pantalon-01-porte-face.jpg", "shop-pantalon-04-non-porte-plie.jpg", "shop-pantalon-02-porte-cote.jpg", "shop-pantalon-03-porte-marche.jpg", "shop-pantalon-05-detail-broderie.jpg"],
-    // same stock as the set (Aude, 23 Dec): update the set and this piece together
+    // stock left after the sales of 23 Dec; the set takes its stock from these numbers
     sizes: [
-      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
+      { label: "S", stock: 1 }, { label: "M", stock: 11 }, { label: "L", stock: 11 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
     ],
     delivery: {
       en: "Pre-order. Delivered anywhere in the UAE within 7 days of payment.",
