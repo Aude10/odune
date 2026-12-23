@@ -1,7 +1,8 @@
 /* ODUNE — header/footer, language switch (EN/FR/AR), shop grid and product page. No dependencies. */
 (function () {
   var S = window.ODUNE_SETTINGS || {};
-  var P = window.ODUNE_PRODUCTS || [];
+  var PREVIEW = new URLSearchParams(location.search).get("preview") === "1";
+  var P = (window.ODUNE_PRODUCTS || []).filter(function (p) { return PREVIEW || !p.draft; });
   var UI = window.ODUNE_UI || {};
   var PAGES = window.ODUNE_PAGES || {};
   var LANGS = ["en", "fr", "ar"];

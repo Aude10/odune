@@ -5,6 +5,8 @@
  * status:    "available" (in stock) | "preorder" | "soldout"
  * sizes:     each size has its own stock. Put stock: 0 when a size is sold out.
  * images:    files in docs/assets/img/ (portrait 4:5). Empty [] = ODUNE logo card in `tone` colour.
+ *            Put the photo of the piece being worn in the list as well (e.g. "hoodie-worn.jpg").
+ * draft:     true = hidden from the shop (not live yet). Preview it with ?preview=1 in the address.
  * pairs:     true = the order asks for a number of pairs (socks).
  * compareAt: old price shown crossed out (e.g. 650).
  * offer:     launch offer for every `buy` items ordered: `free` x `freeItem` offered.
@@ -106,6 +108,54 @@ window.ODUNE_PRODUCTS = [
       en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
       fr: "Un hoodie « Desert Silence » et un pantalon « The Rider » : la chaleur des dunes la nuit, coupé pour la selle et pour la ville. La taille choisie vaut pour les deux pièces ; s'il vous faut deux tailles différentes, précisez-le dans votre message. Seulement 30 sets.",
       ar: "هودي «Desert Silence» وبنطال «The Rider»: دفء الكثبان ليلاً، بتصميم يناسب السرج والمدينة. المقاس الذي تختاره ينطبق على القطعتين؛ وإن احتجت مقاسين مختلفين فاذكر ذلك في رسالتك. ٣٠ طقماً فقط."
+    }
+  },
+  {
+    id: "desert-silence",
+    draft: true, // hidden until Aude gives the price and the photos (not worn + worn)
+    name: "Desert Silence",
+    type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
+    price: null, // TODO price in AED from Aude
+    status: "preorder",
+    tone: "indigo",
+    images: [], // TODO e.g. ["hoodie-flat.jpg", "hoodie-worn.jpg"]
+    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
+    sizes: [
+      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
+    ],
+    delivery: {
+      en: "Pre-order. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
+      fr: "Précommande. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
+      ar: "طلب مسبق. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+    },
+    description: {
+      en: "The silence of the dunes at night, the warmth you need when the desert cools down. Also available as a set with The Rider pants.",
+      fr: "Le silence des dunes la nuit, la chaleur dont on a besoin quand le désert se rafraîchit. Existe aussi en set avec le pantalon The Rider.",
+      ar: "صمت الكثبان في الليل، والدفء الذي تحتاجه حين تبرد الصحراء. متوفر أيضاً كطقم مع بنطال The Rider."
+    }
+  },
+  {
+    id: "the-rider",
+    draft: true, // hidden until Aude gives the price and the photos (not worn + worn)
+    name: "The Rider",
+    type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
+    price: null, // TODO price in AED from Aude
+    status: "preorder",
+    tone: "terracotta",
+    images: [], // TODO e.g. ["pants-flat.jpg", "pants-worn.jpg"]
+    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
+    sizes: [
+      { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
+    ],
+    delivery: {
+      en: "Pre-order. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
+      fr: "Précommande. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
+      ar: "طلب مسبق. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+    },
+    description: {
+      en: "Cut for the saddle and for the city. Made for those who ride, walk and keep moving. Also available as a set with the Desert Silence hoodie.",
+      fr: "Coupé pour la selle et pour la ville. Fait pour celles et ceux qui montent, marchent et avancent. Existe aussi en set avec le hoodie Desert Silence.",
+      ar: "مصمم للسرج وللمدينة. لمن يركب ويمشي ويواصل التقدم. متوفر أيضاً كطقم مع هودي Desert Silence."
     }
   }
 ];
