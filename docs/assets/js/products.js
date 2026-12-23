@@ -90,9 +90,8 @@ window.ODUNE_PRODUCTS = [
     compareAt: 650,
     status: "preorder",
     tone: "indigo",
-    // worn first, then not worn (set-07 is a montage of the hoodie and pants photos, not one photo)
-    images: ["shop-set-01-porte-face.jpg", "shop-set-07-non-porte-montage.jpg", "shop-set-02-porte-dos.jpg", "shop-set-03-porte-profil.jpg", "shop-set-05-porte-desert.jpg", "shop-set-06-porte-desert-chameau.jpg", "shop-set-04-porte-face-lierre.jpg"],
-    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
+    // worn first, then not worn
+    images: ["shop-set-01-porte-face.jpg", "shop-set-08-non-porte.jpg", "shop-set-02-porte-dos.jpg", "shop-set-03-porte-profil.jpg", "shop-set-05-porte-desert.jpg", "shop-set-06-porte-desert-chameau.jpg", "shop-set-04-porte-face-lierre.jpg"],
     sizes: [
       { label: "S", stock: 1 },
       { label: "M", stock: 12 },
@@ -101,9 +100,9 @@ window.ODUNE_PRODUCTS = [
       { label: "XXL", stock: 1 }
     ],
     delivery: {
-      en: "Blind pre-order. The set will be revealed on 24 December, when I am back from my trek. Pre-order it now without seeing it at the launch price of AED 500 instead of AED 650. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
-      fr: "Précommande à l'aveugle. Le set sera dévoilé le 24 décembre, à mon retour de trek. Précommandez-le dès maintenant sans l'avoir vu, au prix de lancement de 500 AED au lieu de 650 AED. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
-      ar: "طلب مسبق دون رؤية القطعة. سيُكشف عن الطقم في ٢٤ ديسمبر بعد عودتي من الرحلة. اطلبه الآن بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
+      en: "Pre-order at the launch price of AED 500 instead of AED 650. Delivery before 31 December, on the day that suits you: we confirm the date with you.",
+      fr: "Précommande au prix de lancement de 500 AED au lieu de 650 AED. Livraison avant le 31 décembre, au jour qui vous convient : nous vous confirmerons la date.",
+      ar: "طلب مسبق بسعر الإطلاق ٥٠٠ درهم بدلاً من ٦٥٠ درهماً. التوصيل قبل ٣١ ديسمبر في اليوم الذي يناسبك، وسنؤكد معك الموعد."
     },
     description: {
       en: "One “Desert Silence” hoodie and one “The Rider” pants: the warmth of the dunes at night, cut for the saddle and for the city. The size you choose applies to both pieces; if you need two different sizes, just say so in your message. Only 30 sets.",
@@ -113,14 +112,13 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "desert-silence",
-    draft: true, // photos added; hidden until Aude confirms the stock (shared with the set or separate?)
     name: "Desert Silence",
     type: { en: "Hoodie", fr: "Hoodie", ar: "هودي" },
     price: 350,
     status: "preorder",
     tone: "indigo",
     images: ["shop-hoodie-01-porte-face.jpg", "shop-hoodie-04-non-porte-face.jpg", "shop-hoodie-02-porte-dos.jpg", "shop-hoodie-05-non-porte-dos.jpg", "shop-hoodie-03-porte-face-lierre.jpg", "shop-hoodie-06-detail-broderie.jpg"],
-    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
+    // same stock as the set (Aude, 23 Dec): update the set and this piece together
     sizes: [
       { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
     ],
@@ -137,14 +135,13 @@ window.ODUNE_PRODUCTS = [
   },
   {
     id: "the-rider",
-    draft: true, // photos added; hidden until Aude confirms the stock (shared with the set or separate?)
     name: "The Rider",
     type: { en: "Pants", fr: "Pantalon", ar: "بنطال" },
     price: 300,
     status: "preorder",
     tone: "terracotta",
     images: ["shop-pantalon-01-porte-face.jpg", "shop-pantalon-04-non-porte-plie.jpg", "shop-pantalon-02-porte-cote.jpg", "shop-pantalon-03-porte-marche.jpg", "shop-pantalon-05-detail-broderie.jpg"],
-    badge: { en: "Revealed 24 December", fr: "Dévoilé le 24 décembre", ar: "يُكشف عنه في ٢٤ ديسمبر" },
+    // same stock as the set (Aude, 23 Dec): update the set and this piece together
     sizes: [
       { label: "S", stock: 1 }, { label: "M", stock: 12 }, { label: "L", stock: 12 }, { label: "XL", stock: 4 }, { label: "XXL", stock: 1 }
     ],
